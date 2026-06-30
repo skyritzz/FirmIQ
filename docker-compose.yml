@@ -50,13 +50,15 @@ services:
       - JWT_SECRET=firmiq-dev-secret-change-in-production
       - OMP_NUM_THREADS=1
       - TOKENIZERS_PARALLELISM=false
+      - FASTEMBED_CACHE_PATH=/app/data/fastembed_cache
     volumes:
       - api_data:/app/data
+      - huggingface_cache:/root/.cache/huggingface
     restart: unless-stopped
     deploy:
       resources:
         limits:
-          memory: 1G
+          memory: 4G
 
   worker:
     build: ./backend
@@ -72,13 +74,15 @@ services:
       - OLLAMA_URL=http://host.docker.internal:11434
       - OLLAMA_MODEL=llama3.1:8b-instruct-q4_0
       - DATABASE_URL=sqlite+aiosqlite:////app/data/firmiq.db
+      - FASTEMBED_CACHE_PATH=/app/data/fastembed_cache
     volumes:
       - api_data:/app/data
+      - huggingface_cache:/root/.cache/huggingface
     restart: unless-stopped
     deploy:
       resources:
         limits:
-          memory: 1G
+          memory: 4G
 
   frontend:
     build: ./frontend
@@ -91,3 +95,6 @@ services:
 volumes:
   qdrant_data:
   api_data:
+  firmiq_qdrant_data:
+  firmiq_redis_data:
+  huggingface_cache:

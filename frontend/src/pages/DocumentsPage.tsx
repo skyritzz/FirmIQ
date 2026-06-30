@@ -5,7 +5,7 @@ import { PageLoader, ErrorState, EmptyState } from '../components/shared/Loading
 import { FileText } from 'lucide-react';
 
 export default function DocumentsPage() {
-  const { documents, loading, error, uploadDocument, deleteDocument, fetchDocuments } =
+  const { documents, loading, error, uploadDocument, deleteDocument, retryDocument, fetchDocuments } =
     useDocuments();
 
   if (loading && documents.length === 0) {
@@ -33,7 +33,7 @@ export default function DocumentsPage() {
               <span className="status-dot-processing ml-2" /> {documents.filter((d) => d.status === 'processing' || d.status === 'pending').length} Processing
             </div>
           </div>
-          <DocumentGrid documents={documents} onDelete={deleteDocument} />
+          <DocumentGrid documents={documents} onDelete={deleteDocument} onRetry={retryDocument} />
         </div>
       ) : (
         <EmptyState

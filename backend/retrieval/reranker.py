@@ -1,26 +1,26 @@
-"""Cross-encoder reranker using BGE-reranker-base."""
+"""Cross-encoder reranker using FastEmbed."""
 
-import logging
-from typing import Optional
+from loguru import logger
+import numpy as np
 
-logger = logging.getLogger(__name__)
+# Use FastEmbed for much faster local cross-encoder reranking
+from fastembed.rerank.cross_encoder import TextCrossEncoder
 
 # Global reranker instance (lazy loaded)
 _reranker = None
 
 
 def get_reranker():
-    """Get or create the reranker model instance."""
+    """Get or create the FastEmbed reranker model instance."""
     global _reranker
 
     if _reranker is not None:
         return _reranker
 
     try:
-        from sentence_transformers import CrossEncoder
-        logger.info("Loading BGE reranker model...")
-        _reranker = CrossEncoder("BAAI/bge-reranker-base", max_length=512)
-        logger.info("✅ BGE reranker loaded successfully")
+        logger.info("Loading FastEmbed BGE reranker model...")
+        _reranker = TextCrossEncoder(model_name="BAAI/bge-reranker-base")
+        logger.info("✅ FastEmbed BGE reranker loaded successfully")
         return _reranker
     except Exception as e:
         logger.warning(f"Reranker model unavailable: {e}. Will skip reranking.")
@@ -32,7 +32,7 @@ def rerank_results(
     results: list[dict],
     top_k: int = 5,
 ) -> list[dict]:
-    """Rerank search results using cross-encoder model.
+    """Rerank search results using FastEmbed cross-encoder model.
 
     Args:
         query: The original query
@@ -53,11 +53,16 @@ def rerank_results(
         return results[:top_k]
 
     try:
-        # Create query-document pairs
+        # FastEmbed TextCrossEncoder expects pairs as tuples or strings but typically:
+        # texts = [query]
+        # documents = [r.get("text", "") for r in results]
+        
+        # We need to construct a list of (query, document) tuples:
         pairs = [(query, r.get("text", "")) for r in results]
 
         # Score all pairs
-        scores = reranker.predict(pairs)
+        scores = list(reranker.rerank(query, [r.get("text", "") for r in results]))
+        # Note: fastembed rerank yields numpy arrays of scores, one per document
 
         # Attach reranker scores
         for result, score in zip(results, scores):

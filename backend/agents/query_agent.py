@@ -13,8 +13,7 @@ from core.config import settings
 from agents.prompts import (
     SYNTHESIS_SYSTEM_PROMPT,
     SYNTHESIS_USER_TEMPLATE,
-    QUERY_CLASSIFICATION_PROMPT,
-    QUERY_EXPANSION_PROMPT,
+    QUERY_ANALYSIS_PROMPT,
     CONTEXT_TEMPLATE,
 )
 from retrieval.hybrid_search import hybrid_search
@@ -60,7 +59,7 @@ async def call_ollama(prompt: str, system: str = "", stream: bool = False, num_p
         "prompt": prompt,
         "system": system,
         "stream": stream,
-        "keep_alive": -1,
+        "keep_alive": "5m",
         "options": {
             "temperature": 0.3,
             "top_p": 0.9,
@@ -97,81 +96,43 @@ async def _stream_ollama(url: str, payload: dict) -> AsyncGenerator[str, None]:
                         continue
 
 
-async def classify_query(state: QueryState) -> QueryState:
-    """Classify the query type: factual / comparative / summary / timeline."""
-    print("DEBUG: classify_query started", flush=True)
+async def analyze_query(state: QueryState) -> QueryState:
+    """Analyze the query in one shot: classification, expansion, filters."""
     try:
-        prompt = QUERY_CLASSIFICATION_PROMPT.format(query=state.query)
-        print("DEBUG: classify_query formatted prompt", flush=True)
-        result = await call_ollama(prompt, num_predict=10)
-        print(f"DEBUG: classify_query result {result}", flush=True)
-        result = result.strip().lower()
-
-        valid_types = ["factual", "comparative", "summary", "timeline"]
-        if result in valid_types:
-            state.query_type = result
-        else:
-            state.query_type = "factual"
-
-        logger.info(f"Query classified as: {state.query_type}")
-    except Exception as e:
-        logger.error(f"Query classification failed: {e}")
-        state.query_type = "factual"
-
-    return state
-
-
-async def expand_query(state: QueryState) -> QueryState:
-    """Generate alternative query phrasings for HyDE-lite retrieval."""
-    try:
-        prompt = QUERY_EXPANSION_PROMPT.format(query=state.query)
-        result = await asyncio.wait_for(call_ollama(prompt, num_predict=100), timeout=10.0)
-        expansions = [q.strip() for q in result.strip().split("\n") if q.strip()][:1]
-        state.expanded_queries = expansions
-        logger.info(f"Generated {len(expansions)} query expansions")
-    except asyncio.TimeoutError:
-        logger.warning("Query expansion timed out after 10s, skipping.")
-        state.expanded_queries = []
-    except Exception as e:
-        logger.error(f"Query expansion failed: {e}")
-        state.expanded_queries = []
-
-    return state
-
-
-async def decompose_query(state: QueryState) -> QueryState:
-    """Decompose a complex comparative query into sub-queries."""
-    try:
-        from agents.prompts import QUERY_DECOMPOSITION_PROMPT
-        prompt = QUERY_DECOMPOSITION_PROMPT.format(query=state.query)
-        result = await asyncio.wait_for(call_ollama(prompt, num_predict=100), timeout=10.0)
-        sub_queries = [q.strip() for q in result.strip().split("\n") if q.strip()][:2]
-        state.expanded_queries = sub_queries
-        logger.info(f"Decomposed into {len(sub_queries)} sub-queries")
-    except Exception as e:
-        logger.error(f"Query decomposition failed: {e}")
-        state.expanded_queries = []
-    return state
-
-
-async def extract_filters(state: QueryState) -> QueryState:
-    """Extract metadata filters from the query using LLM."""
-    try:
-        import json
-        from agents.prompts import FILTER_EXTRACTION_PROMPT
-        prompt = FILTER_EXTRACTION_PROMPT.format(query=state.query)
-        result = await asyncio.wait_for(call_ollama(prompt, num_predict=50), timeout=5.0)
+        prompt = QUERY_ANALYSIS_PROMPT.format(query=state.query)
+        result = await asyncio.wait_for(call_ollama(prompt, num_predict=150), timeout=15.0)
         
         # Parse JSON
         start = result.find('{')
         end = result.rfind('}') + 1
         if start != -1 and end != 0:
-            extracted = json.loads(result[start:end])
-            if isinstance(extracted, dict):
-                state.filters.update(extracted)
-                logger.info(f"Extracted filters: {extracted}")
+            json_str = result[start:end]
+            try:
+                parsed = json.loads(json_str)
+            except json.JSONDecodeError:
+                # Try cleaning up markdown block artifacts if any
+                import re
+                json_str = re.sub(r'```json\n?', '', json_str)
+                json_str = re.sub(r'```\n?', '', json_str)
+                parsed = json.loads(json_str)
+            
+            state.query_type = parsed.get("query_type", "factual")
+            state.expanded_queries = parsed.get("expanded_queries", [])[:2]
+            
+            filters = parsed.get("filters", {})
+            if isinstance(filters, dict) and filters.get("doc_type") != "null":
+                # Remove nulls
+                filters = {k: v for k, v in filters.items() if v and v != "null"}
+                state.filters.update(filters)
+                
+            logger.info(f"Analyzed query: type={state.query_type}, expanded={len(state.expanded_queries)}, filters={filters}")
+    except asyncio.TimeoutError:
+        logger.warning("Query analysis timed out after 15s")
+        state.query_type = "factual"
     except Exception as e:
-        logger.error(f"Filter extraction failed: {e}")
+        logger.error(f"Query analysis failed: {e}")
+        state.query_type = "factual"
+
     return state
 
 
@@ -179,8 +140,16 @@ async def retrieve(state: QueryState) -> QueryState:
     """Retrieve relevant chunks using hybrid search and graph search."""
     try:
         from retrieval.graph_search import search_graph
-        # Run graph search
-        state.graph_relationships = await search_graph(state.query, state.filters)
+        
+        # Combine original query and expanded queries
+        all_queries = [state.query] + state.expanded_queries
+        
+        # Run graph search for all queries
+        for q in all_queries:
+            rels = await search_graph(q, state.filters)
+            for r in rels:
+                if r not in state.graph_relationships:
+                    state.graph_relationships.append(r)
 
         # Search with original query
         results = await hybrid_search(state.query, top_k=10, filters=state.filters)
@@ -258,7 +227,10 @@ async def synthesize_stream(state: QueryState) -> AsyncGenerator[str, None]:
 
     full_response = ""
     try:
-        stream = await call_ollama(prompt, system=SYNTHESIS_SYSTEM_PROMPT, stream=True)
+        lang_map = {"en": "English", "hi": "Hindi", "mr": "Marathi"}
+        full_lang = lang_map.get(state.language, "English")
+        system_prompt = SYNTHESIS_SYSTEM_PROMPT.format(language=full_lang)
+        stream = await call_ollama(prompt, system=system_prompt, stream=True)
         async for token in stream:
             full_response += token
             yield token
@@ -295,25 +267,9 @@ async def run_query_pipeline(
     )
 
     print("DEBUG: pipeline started", flush=True)
-    # Stage 1: Classify query and Extract Filters (concurrently)
-    yield {"event": "status", "data": {"stage": "classifying"}}
-    print("DEBUG: yielded status classifying", flush=True)
-    import asyncio
-    classify_task = asyncio.create_task(classify_query(state))
-    filter_task = asyncio.create_task(extract_filters(state))
-    print("DEBUG: awaiting gather", flush=True)
-    await asyncio.gather(classify_task, filter_task)
-    print("DEBUG: gather completed", flush=True)
-    
-    # Stage 2: Expand or Decompose query
-    if state.query_type == "comparative":
-        yield {"event": "status", "data": {"stage": "decomposing"}}
-        state = await decompose_query(state)
-    elif state.query_type not in ["summary", "factual"]:
-        yield {"event": "status", "data": {"stage": "expanding"}}
-        state = await expand_query(state)
-    else:
-        state.expanded_queries = []
+    # Stage 1: Analyze query (single shot for classification, expansion, filters)
+    yield {"event": "status", "data": {"stage": "analyzing"}}
+    state = await analyze_query(state)
 
     # Stage 3: Retrieve
     yield {"event": "status", "data": {"stage": "retrieving"}}
@@ -346,16 +302,31 @@ async def run_query_pipeline(
     state.grounding_score = compute_grounding_score(state.answer, state.citations)
 
     # Yield citations
+    import math
     sources = []
+    seen_docs_ui = set()
+    
     for chunk in state.retrieved_chunks:
-        sources.append({
-            "document_id": chunk.get("document_id"),
-            "filename": chunk.get("filename", "Unknown"),
-            "page": chunk.get("page_number"),
-            "section": chunk.get("section", "General"),
-            "chunk_text": chunk.get("text", "")[:300],
-            "score": round(chunk.get("rerank_score", chunk.get("rrf_score", chunk.get("score", 0))), 3),
-        })
+        doc_id = chunk.get("document_id")
+        if doc_id not in seen_docs_ui:
+            seen_docs_ui.add(doc_id)
+            
+            raw_score = chunk.get("rerank_score", chunk.get("rrf_score", chunk.get("score", 0)))
+            # Apply sigmoid to raw logit score to map it to 0.0 - 1.0 probability
+            try:
+                normalized_score = 1 / (1 + math.exp(-raw_score))
+            except Exception:
+                normalized_score = 0.5
+                
+            sources.append({
+                "document_id": doc_id,
+                "filename": chunk.get("filename", "Unknown"),
+                "page": chunk.get("page_number"),
+                "section": chunk.get("section", "General"),
+                "chunk_text": chunk.get("text", "")[:300],
+                "score": round(normalized_score, 3),
+            })
+            
     yield {"event": "citations", "data": {"sources": sources}}
 
     # Yield metadata

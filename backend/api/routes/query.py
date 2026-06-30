@@ -35,6 +35,7 @@ async def query_documents(
 
     async def event_generator():
         metadata = {}
+        full_text = ""
         try:
             async for event in run_query_pipeline(
                 query=request.query,
@@ -47,6 +48,8 @@ async def query_documents(
                 # Capture metadata for logging
                 if event_type == "metadata":
                     metadata.update(event_data)
+                elif event_type == "token":
+                    full_text += event_data.get("text", "")
 
                 yield {
                     "event": event_type,
@@ -70,7 +73,7 @@ async def query_documents(
                 query=request.query,
                 language=request.language,
                 query_type=metadata.get("query_type"),
-                response_preview=None,  # Would need to accumulate tokens
+                response_preview=full_text[:500] if full_text else None,
                 grounding_score=metadata.get("grounding_score"),
                 latency_ms=metadata.get("latency_ms"),
                 chunks_used=metadata.get("chunks_used", 0),

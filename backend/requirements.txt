@@ -23,9 +23,7 @@ redis==5.0.8
 PyMuPDF==1.24.9
 
 # Embeddings
-FlagEmbedding==1.2.11
-sentence-transformers==3.0.1
-torch>=2.0.0
+fastembed
 
 # Vector database
 qdrant-client==1.11.0

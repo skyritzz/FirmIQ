@@ -4,21 +4,23 @@ FirmIQ allows lawyers to query their firm's private document corpus (contracts, 
 
 ## Features
 
-- **Document Ingestion** — Upload PDFs, auto-parse, chunk, embed, and index
+- **Document Ingestion** — Upload PDFs, auto-parse, contextual chunking (injects titles to preserve context), embed, and index
 - **Hybrid Retrieval** — Vector search (BGE-M3) + BM25 keyword search with RRF fusion
-- **LangGraph Query Agent** — Multi-step orchestration: classify → retrieve → synthesize → cite
+- **Typo-Tolerant Search** — LLM automatically rewrites queries to fix typos and expand search terms
+- **Cross-Encoder Reranking** — BGE-reranker prioritizes the most relevant chunks
+- **LangGraph Query Agent** — Multi-step orchestration: classify → rewrite → retrieve → synthesize → cite
 - **Streaming Responses** — Token-by-token SSE streaming with inline citations
 - **Multilingual** — English, Hindi, and Marathi support
 - **Analytics Dashboard** — Query stats, grounding scores, document distribution
-- **Citation Graph** — Visual source attribution with React Flow
+- **Citation Graph** — Visual source attribution with React Flow (includes fuzzy graph search)
 
 ## Tech Stack
 
 | Layer | Technologies |
 |---|---|
 | Backend | Python 3.11, FastAPI, LangGraph, Celery |
-| LLM | Ollama (Llama 3.1 8B) |
-| Embeddings | BGE-M3 (FlagEmbedding) |
+| LLM | Ollama (Llama 3.1 8B) (Running on Host Mac) |
+| Embeddings | FastEmbed (Runs inside local container) |
 | Vector DB | Qdrant |
 | Search | BM25 + Vector + RRF + Cross-Encoder Reranking |
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS |
@@ -31,8 +33,9 @@ FirmIQ allows lawyers to query their firm's private document corpus (contracts, 
 - Docker Desktop for Mac (Apple Silicon native)
 - 20 GB free disk space
 - Python 3.11+ (for seed script)
+- **Ollama installed natively on your Mac** (NOT via Docker)
 
-> **Note:** Ollama uses Apple Metal GPU acceleration automatically on M-series chips — no extra configuration needed.
+> **Note:** Ollama must be running natively on your Mac (port 11434). It uses Apple Metal GPU acceleration automatically on M-series chips — no extra configuration needed.
 
 ## Quick Start
 
@@ -41,14 +44,15 @@ FirmIQ allows lawyers to query their firm's private document corpus (contracts, 
 git clone <repo-url> firmiq
 cd firmiq
 
-# 2. Copy environment config
+# 2. Start local Ollama and pull Llama 3.1
+ollama pull llama3.1:8b
+
+# 3. Copy environment config
 cp .env.example .env
 
-# 3. Start all services
+# 4. Start all services (Backend, Frontend, DB, Redis)
+# Note: On first run, it will download embedding/reranker models (~1.5GB) to a persistent volume.
 docker-compose up -d
-
-# 4. Wait for Ollama to pull llama3.1:8b (first run only, ~3 minutes)
-docker-compose logs -f ollama
 
 # 5. Seed with sample legal documents
 pip install httpx fpdf2
@@ -69,12 +73,14 @@ open http://localhost:3000
                            │
                     ┌──────┴───────┐
                     │              │
-              ┌─────▼─────┐ ┌─────▼─────┐
-              │  Celery    │ │  Ollama   │
-              │  Worker    │ │  LLM      │
-              │  (Redis)   │ │  Port     │
-              │  Port 6379 │ │  11434    │
-              └───────────┘ └───────────┘
+              ┌─────▼─────┐ 
+              │  Celery    │ 
+              │  Worker    │ 
+              │  (Redis)   │ 
+              │  Port 6379 │ 
+              └───────────┘ 
+                            
+                       (Ollama runs natively on Host)
 ```
 
 ## Services
@@ -82,11 +88,11 @@ open http://localhost:3000
 | Service | Port | Description |
 |---|---|---|
 | frontend | 3000 | React application (nginx) |
-| api | 8000 | FastAPI backend |
+| api | 8000 | FastAPI backend (Runs FastEmbed natively) |
 | worker | — | Celery worker for async ingestion |
 | redis | 6379 | Message broker for Celery |
 | qdrant | 6333 | Vector database |
-| ollama | 11434 | Local LLM inference |
+| ollama | 11434 | Local LLM inference (Runs on Host Mac) |
 
 ## Demo Flow
 

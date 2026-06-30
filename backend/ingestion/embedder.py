@@ -1,20 +1,26 @@
-"""Embedding utilities using Ollama."""
+"""Embedding utilities using FastEmbed."""
 
 import logging
-import requests
+from fastembed import TextEmbedding
 from core.config import settings
 
 logger = logging.getLogger(__name__)
 
-# Use all-minilm which has 384 dimensions matching the current DB
-OLLAMA_EMBED_MODEL = "all-minilm"
+# Global embedder instance
+_embedder = None
 
 def get_embedder():
-    """No-op for Ollama, but kept for compatibility if needed."""
-    return None, "ollama"
+    """Get or create the FastEmbed TextEmbedding instance."""
+    global _embedder
+    if _embedder is None:
+        logger.info("Loading FastEmbed TextEmbedding model...")
+        # Using a fast, lightweight model with 384 dimensions matching current DB
+        _embedder = TextEmbedding(model_name="BAAI/bge-small-en-v1.5")
+        logger.info("✅ FastEmbed TextEmbedding loaded successfully")
+    return _embedder
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
-    """Embed a list of texts using Ollama.
+    """Embed a list of texts using FastEmbed.
 
     Args:
         texts: List of strings to embed
@@ -25,26 +31,14 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
     if not texts:
         return []
 
-    embeddings = []
-    for text in texts:
-        try:
-            response = requests.post(
-                f"{settings.OLLAMA_URL}/api/embeddings",
-                json={
-                    "model": OLLAMA_EMBED_MODEL,
-                    "prompt": text
-                },
-                timeout=30.0
-            )
-            response.raise_for_status()
-            data = response.json()
-            embeddings.append(data.get("embedding", []))
-        except Exception as e:
-            logger.error(f"Error getting Ollama embedding: {e}")
-            # Fallback zero vector if embedding fails to avoid crashing pipeline
-            embeddings.append([0.0] * 384)
-            
-    return embeddings
+    try:
+        embedder = get_embedder()
+        # FastEmbed returns a generator of numpy arrays
+        embeddings_gen = embedder.embed(texts)
+        return [list(emb) for emb in embeddings_gen]
+    except Exception as e:
+        logger.error(f"Error getting FastEmbed embedding: {e}")
+        raise RuntimeError(f"FastEmbed embedding failed: {e}")
 
 
 def embed_query(text: str) -> list[float]:

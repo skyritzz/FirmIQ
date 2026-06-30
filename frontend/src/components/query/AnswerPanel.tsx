@@ -6,6 +6,7 @@ import type { QueryResult } from '../../store/queryStore';
 import ConfidenceBar from './ConfidenceBar';
 import SourceCard from './SourceCard';
 import StreamingText from '../shared/StreamingText';
+import CitationGraph from './CitationGraph';
 import { highlightCitations } from '../../lib/utils';
 
 interface AnswerPanelProps {
@@ -142,6 +143,8 @@ export default function AnswerPanel({
               <SourceCard key={i} source={source} index={i + 1} />
             ))}
           </div>
+          
+          <CitationGraph sources={result.sources} />
         </div>
       )}
     </div>

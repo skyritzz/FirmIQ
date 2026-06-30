@@ -74,21 +74,8 @@ export default function QueryInput({ onSubmit, disabled }: QueryInputProps) {
 
         {/* Bottom bar with language and shortcuts */}
         <div className="flex items-center justify-between px-4 py-2 border-t border-firmiq-border/50">
-          {/* Language selector */}
+          {/* Language selector (temporarily disabled to focus on retrievals) */}
           <div className="flex items-center gap-1">
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                onClick={() => setLanguage(lang.code as 'en' | 'hi' | 'mr')}
-                className={`px-2.5 py-1 rounded text-xs font-medium transition-all duration-200 ${
-                  language === lang.code
-                    ? 'bg-firmiq-accent/15 text-firmiq-accent border border-firmiq-accent/30'
-                    : 'text-firmiq-muted hover:text-firmiq-text-secondary'
-                }`}
-              >
-                {lang.label}
-              </button>
-            ))}
           </div>
 
           <span className="text-xs text-firmiq-muted">

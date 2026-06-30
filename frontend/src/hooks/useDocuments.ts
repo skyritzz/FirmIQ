@@ -45,8 +45,10 @@ export function useDocuments() {
       });
       await fetchDocuments();
       return data;
-    } catch (err) {
-      throw err instanceof Error ? err : new Error('Upload failed');
+    } catch (err: any) {
+      const detail = err?.response?.data?.detail;
+      const msg = typeof detail === 'string' ? detail : err instanceof Error ? err.message : 'Upload failed';
+      throw new Error(msg);
     }
   }, [fetchDocuments]);
 
@@ -56,6 +58,15 @@ export function useDocuments() {
       await fetchDocuments();
     } catch (err) {
       throw err instanceof Error ? err : new Error('Delete failed');
+    }
+  }, [fetchDocuments]);
+
+  const retryDocument = useCallback(async (id: number) => {
+    try {
+      await api.post(`/documents/${id}/retry`);
+      await fetchDocuments();
+    } catch (err) {
+      throw err instanceof Error ? err : new Error('Retry failed');
     }
   }, [fetchDocuments]);
 
@@ -81,5 +92,6 @@ export function useDocuments() {
     fetchDocuments,
     uploadDocument,
     deleteDocument,
+    retryDocument,
   };
 }

@@ -6,7 +6,6 @@ from sqlalchemy.orm import Session
 
 from core.config import settings
 from models.graph import Entity, Relationship
-from agents.query_agent import call_ollama
 
 logger = logging.getLogger(__name__)
 
@@ -23,12 +22,25 @@ Text to analyze:
 {text}
 """
 
-async def extract_and_store_graph(document_id: int, text: str, sync_session: Session):
+import requests
+
+def extract_and_store_graph(document_id: int, text: str, sync_session: Session):
     """Extract entities and relationships and save to SQLite."""
     try:
         prompt = GRAPH_EXTRACTION_PROMPT.format(text=text)
         # We need a large enough token limit to capture all relationships
-        result = await call_ollama(prompt, num_predict=1024)
+        response = requests.post(
+            f"{settings.OLLAMA_URL}/api/generate",
+            json={
+                "model": settings.OLLAMA_MODEL,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"num_predict": 1024}
+            },
+            timeout=120.0
+        )
+        response.raise_for_status()
+        result = response.json().get("response", "")
         
         lines = result.strip().split('\n')
         relationships_added = 0

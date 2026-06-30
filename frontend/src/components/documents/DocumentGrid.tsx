@@ -13,6 +13,7 @@ import {
   Trash2,
   Eye,
   X,
+  RotateCcw,
 } from 'lucide-react';
 import type { Document } from '../../hooks/useDocuments';
 import StatusBadge from './StatusBadge';
@@ -21,6 +22,7 @@ import { formatBytes, formatDate, truncate } from '../../lib/utils';
 interface DocumentGridProps {
   documents: Document[];
   onDelete: (id: number) => void;
+  onRetry: (id: number) => void;
 }
 
 const docTypeIcons: Record<string, React.ElementType> = {
@@ -31,7 +33,7 @@ const docTypeIcons: Record<string, React.ElementType> = {
   other: File,
 };
 
-export default function DocumentGrid({ documents, onDelete }: DocumentGridProps) {
+export default function DocumentGrid({ documents, onDelete, onRetry }: DocumentGridProps) {
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
 
   const columnDefs = useMemo<ColDef[]>(
@@ -70,7 +72,7 @@ export default function DocumentGrid({ documents, onDelete }: DocumentGridProps)
       {
         headerName: 'Type',
         field: 'doc_type',
-        width: 120,
+        width: 140,
         cellRenderer: (params: ICellRendererParams) => (
           <span className="badge-info capitalize">{params.value}</span>
         ),
@@ -90,7 +92,7 @@ export default function DocumentGrid({ documents, onDelete }: DocumentGridProps)
       {
         headerName: 'Size',
         field: 'file_size',
-        width: 90,
+        width: 110,
         valueFormatter: (params) => formatBytes(params.value),
       },
       {
@@ -107,6 +109,15 @@ export default function DocumentGrid({ documents, onDelete }: DocumentGridProps)
               >
                 <Eye className="w-3.5 h-3.5" />
               </button>
+              {doc.status === 'failed' && (
+                <button
+                  onClick={() => onRetry(doc.id)}
+                  className="p-1.5 rounded hover:bg-firmiq-accent/10 text-firmiq-muted hover:text-firmiq-accent transition-colors"
+                  title="Retry"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              )}
               <button
                 onClick={() => {
                   if (confirm(`Delete "${doc.original_filename}"?`)) {
@@ -123,7 +134,7 @@ export default function DocumentGrid({ documents, onDelete }: DocumentGridProps)
         },
       },
     ],
-    [onDelete]
+    [onDelete, onRetry]
   );
 
   return (

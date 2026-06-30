@@ -77,9 +77,10 @@ def chunk_document(
         for sentence in sentences:
             sentence_tokens = count_tokens(sentence)
 
-            # If adding this sentence would exceed max, finalize current chunk
             if current_token_count + sentence_tokens > max_tokens and current_chunk_sentences:
-                chunk_text = " ".join(current_chunk_sentences)
+                raw_chunk_text = " ".join(current_chunk_sentences)
+                context_prefix = f"Document: {parsed_doc.title}\nSection: {current_section}\n\n"
+                chunk_text = context_prefix + raw_chunk_text
                 chunks.append(Chunk(
                     text=chunk_text,
                     chunk_index=chunk_index,
@@ -109,7 +110,9 @@ def chunk_document(
 
         # Finalize remaining sentences for this page
         if current_chunk_sentences:
-            chunk_text = " ".join(current_chunk_sentences)
+            raw_chunk_text = " ".join(current_chunk_sentences)
+            context_prefix = f"Document: {parsed_doc.title}\nSection: {current_section}\n\n"
+            chunk_text = context_prefix + raw_chunk_text
             chunks.append(Chunk(
                 text=chunk_text,
                 chunk_index=chunk_index,

@@ -60,11 +60,10 @@ def ingest_document(self, document_id: int, file_path: str, filename: str):
 
         # Step 2.5: Extract Knowledge Graph (first 5 pages max)
         logger.info(f"  Step 2.5/4: Extracting Knowledge Graph...")
-        import asyncio
         from ingestion.graph_extractor import extract_and_store_graph
         graph_text = "\\n\\n".join([p.text for p in parsed.pages[:5] if p.text.strip()])
         if graph_text:
-            asyncio.run(extract_and_store_graph(document_id, graph_text, session))
+            extract_and_store_graph(document_id, graph_text, session)
 
         if not chunks:
             doc.status = "failed"

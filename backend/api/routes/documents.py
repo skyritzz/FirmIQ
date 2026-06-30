@@ -32,6 +32,11 @@ async def upload_document(
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are accepted")
 
+    # Check for duplicate filename
+    existing = await db.execute(select(Document).where(Document.original_filename == file.filename))
+    if existing.first():
+        raise HTTPException(status_code=400, detail="A document with this name already exists")
+
     # Validate file size
     content = await file.read()
     file_size = len(content)
@@ -84,6 +89,50 @@ async def upload_document(
         status=doc.status,
         message="Document uploaded and queued for processing",
     )
+
+
+@router.post("/{document_id}/retry", response_model=DocumentStatusResponse)
+async def retry_document(
+    document_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    """Retry ingestion for a failed document."""
+    result = await db.execute(select(Document).where(Document.id == document_id))
+    doc = result.scalar_one_or_none()
+
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+        
+    if doc.status not in ["failed", "pending"]:
+        raise HTTPException(status_code=400, detail="Only failed or stuck pending documents can be retried")
+
+    # Reset status
+    doc.status = "pending"
+    doc.error_message = None
+    
+    # Optional: Delete existing vectors and BM25 index if partially completed
+    # (Since it failed, it might be safer to clean up first, but for now we'll just let ingestion overwrite or append)
+    # The ingestion task typically clears existing chunks for the doc.id
+
+    await db.flush()
+    await db.refresh(doc)
+
+    # Queue Celery task
+    try:
+        ingest_document.delay(doc.id, doc.file_path, doc.original_filename)
+        logger.info(f"Re-queued ingestion task for document {doc.id}: {doc.original_filename}")
+    except Exception as e:
+        logger.error(f"Failed to queue ingestion task: {e}")
+        doc.status = "failed"
+        doc.error_message = f"Failed to queue processing: {str(e)}"
+
+    return DocumentStatusResponse(
+        id=doc.id,
+        status=doc.status,
+        chunk_count=doc.chunk_count,
+        error_message=doc.error_message,
+    )
+
 
 
 @router.get("/", response_model=list[DocumentResponse])
