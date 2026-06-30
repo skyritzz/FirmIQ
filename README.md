@@ -1,0 +1,105 @@
+# FirmIQ — AI-Powered Legal Intelligence for Indian Law Firms
+
+FirmIQ allows lawyers to query their firm's private document corpus (contracts, judgments, briefs, compliance documents) in natural language and receive cited, grounded answers with full source attribution.
+
+## Features
+
+- **Document Ingestion** — Upload PDFs, auto-parse, chunk, embed, and index
+- **Hybrid Retrieval** — Vector search (BGE-M3) + BM25 keyword search with RRF fusion
+- **LangGraph Query Agent** — Multi-step orchestration: classify → retrieve → synthesize → cite
+- **Streaming Responses** — Token-by-token SSE streaming with inline citations
+- **Multilingual** — English, Hindi, and Marathi support
+- **Analytics Dashboard** — Query stats, grounding scores, document distribution
+- **Citation Graph** — Visual source attribution with React Flow
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Backend | Python 3.11, FastAPI, LangGraph, Celery |
+| LLM | Ollama (Llama 3.1 8B) |
+| Embeddings | BGE-M3 (FlagEmbedding) |
+| Vector DB | Qdrant |
+| Search | BM25 + Vector + RRF + Cross-Encoder Reranking |
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS |
+| Visualization | AG Grid, Recharts, React Flow, Mermaid.js |
+| Infrastructure | Docker Compose, Redis, SQLite |
+
+## Prerequisites
+
+- Apple Silicon Mac (M1/M2/M3/M4) with 16 GB unified memory
+- Docker Desktop for Mac (Apple Silicon native)
+- 20 GB free disk space
+- Python 3.11+ (for seed script)
+
+> **Note:** Ollama uses Apple Metal GPU acceleration automatically on M-series chips — no extra configuration needed.
+
+## Quick Start
+
+```bash
+# 1. Clone the repository
+git clone <repo-url> firmiq
+cd firmiq
+
+# 2. Copy environment config
+cp .env.example .env
+
+# 3. Start all services
+docker-compose up -d
+
+# 4. Wait for Ollama to pull llama3.1:8b (first run only, ~3 minutes)
+docker-compose logs -f ollama
+
+# 5. Seed with sample legal documents
+pip install httpx fpdf2
+python scripts/seed_documents.py
+
+# 6. Open the application
+open http://localhost:3000
+```
+
+## Architecture
+
+```
+┌─────────────┐     ┌──────────────┐     ┌──────────────┐
+│   Frontend   │────▶│   FastAPI    │────▶│   Qdrant     │
+│  React/Vite  │     │   Backend    │     │  Vector DB   │
+│  Port 3000   │     │  Port 8000   │     │  Port 6333   │
+└─────────────┘     └──────┬───────┘     └──────────────┘
+                           │
+                    ┌──────┴───────┐
+                    │              │
+              ┌─────▼─────┐ ┌─────▼─────┐
+              │  Celery    │ │  Ollama   │
+              │  Worker    │ │  LLM      │
+              │  (Redis)   │ │  Port     │
+              │  Port 6379 │ │  11434    │
+              └───────────┘ └───────────┘
+```
+
+## Services
+
+| Service | Port | Description |
+|---|---|---|
+| frontend | 3000 | React application (nginx) |
+| api | 8000 | FastAPI backend |
+| worker | — | Celery worker for async ingestion |
+| redis | 6379 | Message broker for Celery |
+| qdrant | 6333 | Vector database |
+| ollama | 11434 | Local LLM inference |
+
+## Demo Flow
+
+1. Open `http://localhost:3000`
+2. See the FirmIQ query interface with 5 seeded documents
+3. Type: *"What are the termination clauses in the Sharma Associates service agreement?"*
+4. Watch: status stages animate, answer streams with `[Doc1, p.4]` citations
+5. See grounding score (e.g., 91%)
+6. Click "Show Citation Graph" for visual source attribution
+7. Navigate to Documents — see all 5 documents in AG Grid
+8. Drag a new PDF to upload — watch real-time processing
+9. Navigate to Analytics — see query logs and charts
+
+## License
+
+Proprietary — Internal use only.
