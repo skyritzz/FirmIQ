@@ -17,20 +17,27 @@ export default function DocumentsPage() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-8 animate-fade-in pb-12 max-w-[1400px] mx-auto pt-6 px-2">
+      {/* Header */}
+      <div>
+        <h1 className="text-2xl font-bold text-firmiq-text-primary font-serif tracking-tight">Document Library</h1>
+        <p className="text-sm text-firmiq-text-secondary mt-1">Manage and query your proprietary legal corpus.</p>
+      </div>
+
       {/* Upload Zone */}
       <UploadZone onUpload={uploadDocument} />
 
       {/* Document Grid */}
       {documents.length > 0 ? (
         <div>
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-firmiq-text-secondary">
-              {documents.length} Document{documents.length !== 1 ? 's' : ''}
+          <div className="flex items-center justify-between mb-6 border-b border-firmiq-border pb-2">
+            <h3 className="text-sm font-bold text-firmiq-text-primary font-serif">
+              {documents.length} Document{documents.length !== 1 ? 's' : ''} Uploaded
             </h3>
-            <div className="flex items-center gap-2 text-xs text-firmiq-muted">
-              <span className="status-dot-ready" /> {documents.filter((d) => d.status === 'ready').length} Ready
-              <span className="status-dot-processing ml-2" /> {documents.filter((d) => d.status === 'processing' || d.status === 'pending').length} Processing
+            <div className="flex items-center gap-3 text-xs text-firmiq-text-secondary font-medium bg-white px-3 py-1.5 rounded-full border border-firmiq-border shadow-sm">
+              <span className="flex items-center gap-1.5"><span className="status-dot-ready shadow-sm" /> {documents.filter((d) => d.status === 'ready').length} Ready</span>
+              <span className="w-px h-3 bg-firmiq-border" />
+              <span className="flex items-center gap-1.5"><span className="status-dot-processing shadow-sm" /> {documents.filter((d) => d.status === 'processing' || d.status === 'pending').length} Processing</span>
             </div>
           </div>
           <DocumentGrid documents={documents} onDelete={deleteDocument} onRetry={retryDocument} />

@@ -5,25 +5,25 @@ export default {
     extend: {
       colors: {
         firmiq: {
-          bg: '#0C0C0E',
-          surface: '#131316',
-          sidebar: '#131316',
-          accent: '#C9A84C',
-          'accent-hover': '#DFBE5C',
-          success: '#10B981',
-          warning: '#F59E0B',
-          danger: '#EF4444',
-          muted: '#9B9895',
-          border: 'rgba(240,237,232,0.07)',
-          'text-primary': '#F0EDE8',
-          'text-secondary': '#9B9895',
-          card: '#1C1C21',
-          'card-hover': '#24242A',
+          bg: '#FDFBF7',          // Off-white/Ivory background
+          surface: '#FFFFFF',     // Clean white for cards/surfaces
+          sidebar: '#F9F8F6',     // Slightly distinct from main bg for structure
+          accent: '#7F1D1D',      // Deep Crimson/Burgundy
+          'accent-hover': '#991B1B', // Lighter Burgundy
+          success: '#059669',     // Emerald 600
+          warning: '#D97706',     // Amber 600
+          danger: '#DC2626',      // Red 600
+          muted: '#9CA3AF',       // Gray 400
+          border: '#E5E7EB',      // Gray 200
+          'text-primary': '#111827', // Gray 900
+          'text-secondary': '#4B5563', // Gray 600
+          card: '#FFFFFF',
+          'card-hover': '#F9FAFB', // Gray 50
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['"DM Serif Display"', 'serif'],
+        serif: ['"Merriweather"', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {

@@ -4,12 +4,14 @@ FirmIQ allows lawyers to query their firm's private document corpus (contracts, 
 
 ## Features
 
+- **Premium Legal UX** — High-end Ivory & Burgundy aesthetic with Merriweather typography and glass-morphism components
 - **Document Ingestion** — Upload PDFs, auto-parse, contextual chunking (injects titles to preserve context), embed, and index
 - **Hybrid Retrieval** — Vector search (BGE-M3) + BM25 keyword search with RRF fusion
 - **Typo-Tolerant Search** — LLM automatically rewrites queries to fix typos and expand search terms
-- **Cross-Encoder Reranking** — BGE-reranker prioritizes the most relevant chunks
+- **Cross-Encoder Reranking** — BGE-reranker prioritizes the most relevant chunks using Dynamic Logit Scaling
+- **Qualitative Relevance Badges** — UI displays High/Medium/Low tags instead of confusing mathematical percentages
 - **LangGraph Query Agent** — Multi-step orchestration: classify → rewrite → retrieve → synthesize → cite
-- **Streaming Responses** — Token-by-token SSE streaming with inline citations
+- **Streaming Responses** — Token-by-token SSE streaming with inline citations and complex alphanumeric regex parsing
 - **Multilingual** — English, Hindi, and Marathi support
 - **Analytics Dashboard** — Query stats, grounding scores, document distribution
 - **Citation Graph** — Visual source attribution with React Flow (includes fuzzy graph search)

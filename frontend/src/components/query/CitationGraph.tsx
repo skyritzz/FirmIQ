@@ -82,8 +82,8 @@ const AnimatedParticleEdge = ({
       <svg style={{ position: 'absolute', width: 0, height: 0 }}>
         <defs>
           <linearGradient id={`gradient-${id}`} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#C8A165" stopOpacity={0.1} />
-            <stop offset="100%" stopColor="#C8A165" stopOpacity={0.8} />
+            <stop offset="0%" stopColor="#7F1D1D" stopOpacity={0.1} />
+            <stop offset="100%" stopColor="#7F1D1D" stopOpacity={0.8} />
           </linearGradient>
         </defs>
       </svg>
@@ -98,7 +98,7 @@ const AnimatedParticleEdge = ({
         className="react-flow__edge-path"
       />
       {/* Glowing animated particle flowing along the bezier curve */}
-      <circle r="4" fill="#C8A165" filter="drop-shadow(0 0 4px #C8A165)">
+      <circle r="4" fill="#7F1D1D" filter="drop-shadow(0 0 4px #7F1D1D)">
         <animateMotion dur="2.5s" repeatCount="indefinite" path={edgePath} />
       </circle>
     </>
@@ -112,36 +112,34 @@ const GlassmorphismNode = ({ data }: any) => {
   
   return (
     <div className={`
-      relative group px-4 py-4 rounded-xl shadow-2xl border backdrop-blur-md min-w-[260px] max-w-[300px]
-      transition-all duration-300 hover:-translate-y-1 hover:shadow-firmiq-accent/10
-      ${isQuery 
-        ? 'bg-black/40 border-firmiq-accent/30 shadow-[0_0_25px_rgba(200,161,101,0.15)]' 
-        : 'bg-firmiq-surface/90 border-firmiq-border hover:border-firmiq-accent/40'}
+      relative group px-4 py-4 rounded-xl shadow-sm border bg-white min-w-[260px] max-w-[300px]
+      transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-firmiq-accent/40
+      ${isQuery ? 'border-firmiq-accent/30 shadow-[0_4px_20px_rgba(127,29,29,0.08)]' : 'border-firmiq-border'}
     `}>
       {/* Background glow pulse for query node */}
       {isQuery && (
-        <div className="absolute inset-0 rounded-xl bg-firmiq-accent/10 blur-xl -z-10 animate-pulse" />
+        <div className="absolute inset-0 rounded-xl bg-firmiq-accent/5 blur-xl -z-10 animate-pulse" />
       )}
       
       <div className="flex items-start gap-4">
         {/* Icon container */}
         <div className={`
-          p-3 rounded-lg flex items-center justify-center flex-shrink-0
+          p-3 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm
           ${isQuery 
-            ? 'bg-gradient-to-br from-firmiq-accent/30 to-firmiq-accent/5 text-firmiq-accent border border-firmiq-accent/20' 
-            : 'bg-firmiq-surface-light text-firmiq-text-secondary border border-firmiq-border'}
+            ? 'bg-firmiq-accent/10 text-firmiq-accent border border-firmiq-accent/20' 
+            : 'bg-firmiq-surface text-firmiq-text-secondary border border-firmiq-border'}
         `}>
           {isQuery ? <Search className="w-5 h-5" /> : <FileText className="w-5 h-5" />}
         </div>
         
         {/* Text Content */}
         <div className="flex-1 min-w-0 flex flex-col justify-center pt-0.5">
-          <div className="text-sm font-semibold text-firmiq-text-primary truncate" title={data.label}>
+          <div className="text-sm font-bold text-firmiq-text-primary truncate" title={data.label}>
             {data.label}
           </div>
           
           {isQuery && (
-            <div className="flex items-center gap-1.5 mt-1 text-[10px] text-firmiq-accent uppercase tracking-wider font-medium">
+            <div className="flex items-center gap-1.5 mt-1 text-[10px] text-firmiq-accent uppercase tracking-wider font-bold">
               <Zap className="w-3 h-3 fill-firmiq-accent" /> Active Trace
             </div>
           )}
@@ -149,16 +147,16 @@ const GlassmorphismNode = ({ data }: any) => {
           {!isQuery && data.score !== undefined && (
             <div className="mt-2.5">
               <div className="flex justify-between items-end mb-1.5">
-                <span className="text-[10px] text-firmiq-muted uppercase tracking-wider font-medium">Relevance</span>
+                <span className="text-[10px] text-firmiq-muted uppercase tracking-wider font-bold">Relevance</span>
                 <span className="text-xs text-firmiq-accent font-mono font-bold leading-none">{scorePercent.toFixed(0)}%</span>
               </div>
-              <div className="h-1.5 w-full bg-black/40 rounded-full overflow-hidden shadow-inner">
+              <div className="h-1.5 w-full bg-firmiq-border/50 rounded-full overflow-hidden shadow-inner">
                 <div 
-                  className="h-full bg-gradient-to-r from-firmiq-accent/40 to-firmiq-accent rounded-full relative"
+                  className="h-full bg-firmiq-accent rounded-full relative"
                   style={{ width: `${Math.min(scorePercent, 100)}%` }}
                 >
                   {/* Sheen effect on progress bar */}
-                  <div className="absolute inset-0 bg-white/20 w-1/2 -skew-x-12 translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />
+                  <div className="absolute inset-0 bg-white/30 w-1/2 -skew-x-12 translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]" />
                 </div>
               </div>
             </div>
@@ -167,8 +165,8 @@ const GlassmorphismNode = ({ data }: any) => {
       </div>
       
       {/* Sleek Handles */}
-      <Handle type="target" position={Position.Top} className="!w-3 !h-3 !bg-firmiq-background !border-2 !border-firmiq-accent/60 !rounded-md" />
-      <Handle type="source" position={Position.Bottom} className="!w-3 !h-3 !bg-firmiq-background !border-2 !border-firmiq-accent/60 !rounded-md" />
+      <Handle type="target" position={Position.Top} className="!w-3 !h-3 !bg-white !border-2 !border-firmiq-accent !rounded-md" />
+      <Handle type="source" position={Position.Bottom} className="!w-3 !h-3 !bg-white !border-2 !border-firmiq-accent !rounded-md" />
     </div>
   );
 };
@@ -222,7 +220,7 @@ export default function CitationGraph({ sources }: CitationGraphProps) {
         animated: true,
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: '#C8A165',
+          color: '#7F1D1D',
           width: 20,
           height: 20,
         },
@@ -239,8 +237,8 @@ export default function CitationGraph({ sources }: CitationGraphProps) {
   }, [sources, setNodes, setEdges]);
 
   return (
-    <div className="h-[380px] w-full rounded-xl border border-firmiq-border/60 shadow-[inset_0_2px_20px_rgba(0,0,0,0.2)] overflow-hidden mt-6 relative bg-gradient-to-b from-[#0a0a0a] to-[#111]">
-      <div className="absolute top-0 inset-x-0 z-10 p-4 bg-gradient-to-b from-black/80 to-transparent pointer-events-none flex items-center justify-between">
+    <div className="h-[380px] w-full rounded-2xl border border-firmiq-border shadow-sm overflow-hidden mt-6 relative bg-[#FDFBF7]">
+      <div className="absolute top-0 inset-x-0 z-10 p-4 bg-gradient-to-b from-[#FDFBF7] to-transparent pointer-events-none flex items-center justify-between">
         <div>
           <h3 className="text-sm font-bold text-firmiq-accent flex items-center gap-2">
             <Zap className="w-4 h-4" /> Citation Graph
@@ -264,15 +262,15 @@ export default function CitationGraph({ sources }: CitationGraphProps) {
           maxZoom={1.5}
           className="[&_.react-flow__attribution]:!opacity-30"
         >
-          {/* Subtle dot background matching the dark theme */}
+          {/* Subtle dot background matching the light theme */}
           <Background 
             variant={BackgroundVariant.Dots} 
             gap={24} 
             size={1.5} 
-            color="#C8A165" 
-            style={{ opacity: 0.15 }} 
+            color="#7F1D1D" 
+            style={{ opacity: 0.1 }} 
           />
-          <Controls className="!bg-firmiq-surface !border-firmiq-border !fill-firmiq-text-primary !rounded-lg overflow-hidden shadow-lg" />
+          <Controls className="!bg-white !border-firmiq-border !fill-firmiq-text-primary !rounded-lg overflow-hidden shadow-sm" />
         </ReactFlow>
       </div>
       
@@ -284,32 +282,32 @@ export default function CitationGraph({ sources }: CitationGraphProps) {
           }
         }
         
-        /* Dark Theme Overrides for React Flow Controls */
+        /* Light Theme Overrides for React Flow Controls */
         .react-flow__controls {
-          background-color: #1a1a1a !important;
-          border: 1px solid rgba(255, 255, 255, 0.1) !important;
+          background-color: white !important;
+          border: 1px solid #E5E7EB !important;
           border-radius: 8px !important;
           overflow: hidden !important;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
         }
         .react-flow__controls-button {
-          background-color: #1a1a1a !important;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
-          fill: #C8A165 !important;
+          background-color: white !important;
+          border-bottom: 1px solid #E5E7EB !important;
+          fill: #4B5563 !important;
           transition: background-color 0.2s !important;
         }
         .react-flow__controls-button:hover {
-          background-color: #2a2a2a !important;
+          background-color: #F9FAFB !important;
         }
         .react-flow__controls-button:last-child {
           border-bottom: none !important;
         }
         .react-flow__attribution {
           background: transparent !important;
-          color: rgba(255, 255, 255, 0.2) !important;
+          color: rgba(0, 0, 0, 0.3) !important;
         }
         .react-flow__attribution a {
-          color: rgba(255, 255, 255, 0.2) !important;
+          color: rgba(0, 0, 0, 0.3) !important;
         }
       `}</style>
     </div>

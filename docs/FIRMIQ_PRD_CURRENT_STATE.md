@@ -12,13 +12,13 @@ FirmIQ is currently a fully functional, locally hosted Retrieval-Augmented Gener
 | **Hybrid Retrieval** | Complete | `backend/retrieval/vector_store.py`, `bm25_store.py`, `hybrid_search.py` | BM25 and Vector search are functioning and fused via RRF. |
 | **Contextual Chunking** | Complete | `backend/ingestion/chunker.py` | Document title and section are permanently injected into chunks to prevent context loss. |
 | **Query Rewriting** | Complete | `backend/agents/query_agent.py`, `prompts.py` | All queries are rewritten by LLM to fix typos and expand search terms (HyDE). |
-| **Reranking** | Complete | `backend/retrieval/reranker.py`, `docker-compose.yml` | `bge-reranker-base` is fully active (cached in `api_data/fastembed_cache`). |
-| **LangGraph Agent** | Complete | `backend/agents/query_agent.py`, `citation_agent.py` | Successfully extracts citations, computes grounding score, and handles JSON parsing robustly. |
+| **Reranking** | Complete | `backend/retrieval/reranker.py`, `docker-compose.yml` | `bge-reranker-base` is fully active using Dynamic Logit Scaling to anchor scores. |
+| **LangGraph Agent** | Complete | `backend/agents/query_agent.py`, `citation_agent.py` | Extracts citations using robust alphanumeric regex, computes grounding score, and handles JSON parsing robustly. |
 | **Streaming API** | Complete | `backend/api/routes/query.py` | Token accumulation resolved, `response_preview` successfully saves to logs. |
-| **Query UI** | Complete | `frontend/src/components/query/AnswerPanel.tsx` | Streams correctly, shows source cards, and visualizes relationships via Citation Graph. |
+| **Query UI** | Complete | `frontend/src/components/query/AnswerPanel.tsx` | Redesigned with premium Ivory & Burgundy theme. Source cards use Qualitative Relevance Badges instead of % Match. |
 | **Document Library** | Complete | `backend/api/routes/documents.py`, `frontend/.../DocumentGrid.tsx` | Full CRUD and status polling implemented with AG Grid. |
 | **Analytics Dashboard** | Complete | `backend/api/routes/analytics.py`, `frontend/.../AnalyticsPage.tsx` | Charts render correctly via Recharts based on SQLite logs. |
-| **Citation Graph** | Complete | `frontend/src/components/query/CitationGraph.tsx` | Overhauled with premium glassmorphism design, glowing nodes, animated data-flow edges, and dark theme overrides. |
+| **Citation Graph** | Complete | `frontend/src/components/query/CitationGraph.tsx` | Premium glassmorphism design, glowing nodes, animated data-flow edges. |
 
 ## 3. Actual Tech Stack
 

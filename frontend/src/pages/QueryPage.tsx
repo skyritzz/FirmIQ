@@ -12,23 +12,22 @@ export default function QueryPage() {
   const showWelcome = !isStreaming && !streamedAnswer && !currentResult && !error;
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-4xl mx-auto h-full flex flex-col pt-8 pb-12">
       {/* Welcome Hero */}
       {showWelcome && (
-        <div className="text-center mb-10 pt-8 animate-fade-in">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-firmiq-accent to-[#DFBE5C] rounded mb-4 shadow-xl shadow-firmiq-accent/20">
-            <Scale className="w-8 h-8 text-white" />
+        <div className="text-center mb-12 pt-8 animate-fade-in">
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-white rounded-2xl border border-firmiq-border mb-6 shadow-sm">
+            <Scale className="w-6 h-6 text-firmiq-accent" />
           </div>
-          <h1 className="text-3xl font-bold gradient-text mb-2">
-            Legal Intelligence, Redefined
+          <h1 className="text-[32px] font-bold text-firmiq-text-primary tracking-tight mb-4 font-serif">
+            Legal Intelligence, Redefined.
           </h1>
-          <p className="text-firmiq-text-secondary max-w-lg mx-auto">
-            Query your firm's documents in natural language. Get cited, grounded answers
-            with full source attribution.
+          <p className="text-firmiq-text-secondary max-w-lg mx-auto text-[15px] leading-relaxed">
+            Receive highly accurate, cited answers powered by your proprietary knowledge base.
           </p>
 
           {/* Quick prompts */}
-          <div className="mt-8 flex flex-wrap gap-2 justify-center max-w-2xl mx-auto">
+          <div className="mt-12 grid grid-cols-2 gap-4 max-w-3xl mx-auto text-left">
             {[
               'What are the termination clauses in the Sharma Associates agreement?',
               'Summarize the SEBI compliance audit findings',
@@ -38,10 +37,10 @@ export default function QueryPage() {
               <button
                 key={prompt}
                 onClick={() => useQueryStore.getState().setCurrentQuery(prompt)}
-                className="glass-card-hover px-3 py-2 text-xs text-firmiq-text-secondary hover:text-firmiq-text-primary flex items-center gap-1.5"
+                className="bg-white border border-firmiq-border p-5 rounded-2xl text-[14px] text-firmiq-text-secondary hover:text-firmiq-text-primary hover:border-firmiq-accent/40 hover:shadow-md transition-all duration-300 text-left flex items-start gap-3 group"
               >
-                <Sparkles className="w-3 h-3 text-firmiq-accent" />
-                {prompt}
+                <Sparkles className="w-4 h-4 text-firmiq-accent/50 group-hover:text-firmiq-accent mt-0.5 flex-shrink-0 transition-colors" />
+                <span className="leading-relaxed font-medium">{prompt}</span>
               </button>
             ))}
           </div>

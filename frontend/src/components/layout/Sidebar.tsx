@@ -22,18 +22,15 @@ export default function Sidebar() {
   const { queryHistory, setCurrentQuery, resetQuery } = useQueryStore();
 
   return (
-    <aside className="w-60 bg-firmiq-sidebar border-r border-firmiq-border flex flex-col h-full">
+    <aside className="w-56 bg-firmiq-sidebar border-r border-firmiq-border flex flex-col h-full shadow-sm z-10">
       {/* Logo */}
-      <div className="p-5 border-b border-firmiq-border">
+      <div className="p-4 border-b border-firmiq-border bg-firmiq-bg">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-firmiq-accent/20 rounded border border-firmiq-accent/30 flex items-center justify-center shadow-lg shadow-firmiq-accent/20">
-            <Scale className="w-5 h-5 text-firmiq-accent" />
+          <div className="w-8 h-8 bg-white rounded-lg border border-firmiq-border flex items-center justify-center shadow-sm">
+            <Scale className="w-4 h-4 text-firmiq-accent" />
           </div>
           <div>
-            <h1 className="text-lg font-bold font-serif gradient-text">FirmIQ</h1>
-            <p className="text-[10px] text-firmiq-text-secondary tracking-wider uppercase">
-              Legal Intelligence
-            </p>
+            <h1 className="text-[17px] font-bold font-serif text-firmiq-text-primary tracking-tight">FirmIQ</h1>
           </div>
         </div>
       </div>
@@ -46,10 +43,10 @@ export default function Sidebar() {
             setCurrentQuery('');
             resetQuery();
           }}
-          className="btn-primary w-full flex items-center justify-center gap-2 py-2.5"
+          className="btn-primary w-full flex items-center justify-center gap-2 py-2"
         >
           <Plus className="w-4 h-4" />
-          New Query
+          <span className="text-sm font-semibold">New Query</span>
         </button>
       </div>
 
@@ -61,10 +58,10 @@ export default function Sidebar() {
             <button
               key={item.path}
               onClick={() => navigate(item.path)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium transition-all duration-200 ${
+              className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                 isActive
-                  ? 'bg-firmiq-accent/10 text-firmiq-accent border border-firmiq-accent/20'
-                  : 'text-firmiq-text-secondary hover:text-firmiq-text-primary hover:bg-white/5'
+                  ? 'bg-white text-firmiq-accent border border-firmiq-border shadow-sm'
+                  : 'text-firmiq-text-secondary hover:text-firmiq-text-primary hover:bg-firmiq-border/40'
               }`}
             >
               <item.icon className="w-4 h-4" />
@@ -77,10 +74,10 @@ export default function Sidebar() {
       {/* Query History */}
       {queryHistory.length > 0 && (
         <div className="mt-6 px-3 flex-1 overflow-hidden">
-          <h3 className="text-xs font-semibold text-firmiq-muted uppercase tracking-wider px-3 mb-2">
-            Recent Queries
+          <h3 className="text-[10px] font-bold text-firmiq-muted uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <Clock className="w-3 h-3" /> Recent Queries
           </h3>
-          <div className="space-y-0.5 overflow-y-auto max-h-[300px]">
+          <div className="space-y-0.5 overflow-y-auto max-h-[300px] px-1">
             {queryHistory.map((item, i) => (
               <button
                 key={i}
@@ -88,10 +85,10 @@ export default function Sidebar() {
                   navigate('/');
                   setCurrentQuery(item.query);
                 }}
-                className="w-full text-left px-3 py-2 rounded text-xs text-firmiq-text-secondary hover:text-firmiq-text-primary hover:bg-white/5 transition-all duration-200 flex items-start gap-2 group"
+                className="w-full text-left px-2 py-1.5 rounded-lg text-xs text-firmiq-text-secondary hover:text-firmiq-text-primary hover:bg-firmiq-border/40 transition-all duration-200 truncate"
+                title={item.query}
               >
-                <Clock className="w-3 h-3 mt-0.5 flex-shrink-0 opacity-50 group-hover:opacity-100" />
-                <span className="line-clamp-2">{item.query}</span>
+                {item.query}
               </button>
             ))}
           </div>
@@ -99,13 +96,13 @@ export default function Sidebar() {
       )}
 
       {/* Settings (Bottom) */}
-      <div className="mt-auto p-3 border-t border-firmiq-border">
+      <div className="mt-auto p-3 border-t border-firmiq-border bg-firmiq-bg">
         <button
           onClick={() => navigate('/settings')}
-          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium transition-all duration-200 ${
+          className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
             location.pathname === '/settings'
-              ? 'bg-firmiq-accent/10 text-firmiq-accent'
-              : 'text-firmiq-text-secondary hover:text-firmiq-text-primary hover:bg-white/5'
+              ? 'bg-white text-firmiq-accent border border-firmiq-border shadow-sm'
+              : 'text-firmiq-text-secondary hover:text-firmiq-text-primary hover:bg-firmiq-border/40'
           }`}
         >
           <Settings className="w-4 h-4" />

@@ -22,8 +22,8 @@ def extract_citations(answer: str, source_chunks: list[dict]) -> list[dict]:
     citations = []
 
     # Find all citation markers in the answer
-    # Patterns: [Doc1, p.4], [Doc 1, p. 4], [Doc1, Page 4], etc.
-    pattern = r'\[Doc\s*(\d+),?\s*p\.?\s*(\d+)\]'
+    # Patterns: [Doc1, p.4], [Doc 1, p. 4], [Doc1, Page 4], [Doc1, p.3.2(a)], [Doc1, p.3-4]
+    pattern = r'\[Doc\s*(\d+),?\s*p\.?\s*([^\]]+)\]'
     matches = re.finditer(pattern, answer, re.IGNORECASE)
 
     # Build doc index mapping (same as in build_context)
@@ -39,7 +39,12 @@ def extract_citations(answer: str, source_chunks: list[dict]) -> list[dict]:
     seen_markers = set()
     for match in matches:
         doc_index = int(match.group(1))
-        page_num = int(match.group(2))
+        page_str = match.group(2).strip()
+        
+        # Try to extract the first continuous digits as the primary page for chunk matching
+        page_match = re.search(r'\d+', page_str)
+        page_num = int(page_match.group(0)) if page_match else -1
+        
         marker = match.group(0)
 
         if marker in seen_markers:
@@ -103,7 +108,7 @@ def compute_grounding_score(answer: str, citations: list[dict]) -> float:
         return 0.0
 
     # Count sentences that contain citation markers
-    citation_pattern = r'\[Doc\s*\d+,?\s*p\.?\s*\d+\]'
+    citation_pattern = r'\[Doc\s*\d+,?\s*p\.?\s*[^\]]+\]'
     grounded_count = 0
 
     for sentence in sentences:

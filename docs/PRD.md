@@ -29,15 +29,15 @@ Lawyers spend countless hours manually reviewing hundreds of pages of legal docu
 | **Local Ingestion Pipeline** | Upload PDFs. System automatically parses text, extracts headings, chunks data semantically, and stores it in a local vector database. | ✅ Done |
 | **Document Classification** | Automatically tags documents as Contract, Judgment, Brief, or Compliance based on textual heuristics. | ✅ Done |
 | **Hybrid Search Engine** | Combines Semantic Vector Search (BGE-M3) with Keyword Search (BM25) and Reranking for maximum retrieval accuracy. | ✅ Done |
-| **LangGraph Query Agent** | Orchestrates the query logic: categorizes the query, retrieves context, synthesizes the answer, and extracts citations. | ✅ Done |
-| **Streaming UI with Citations** | Modern dark-mode interface. Streams answers token-by-token. Displays a "Grounding Score" and clickable source cards for instant verification. | ✅ Done |
+| **LangGraph Query Agent** | Orchestrates the query logic: categorizes the query, retrieves context, synthesizes the answer, and extracts complex alphanumeric citations. | ✅ Done |
+| **Streaming UI with Qualitative UX** | Premium Ivory & Burgundy interface. Streams answers token-by-token. Displays Qualitative Relevance Badges (High/Medium/Low) for documents and an explicit Grounding Score. | ✅ Done |
+| **Citation Graph UI** | A visual node-based graph (React Flow) showing how the query connects to the answer and specific source documents using glassmorphism components. | ✅ Done |
 | **Analytics Dashboard** | Administrator view showing query latency, usage metrics, and document statistics. | ✅ Done |
 | **Total Offline Capability** | Powered by local Llama 3.1 8B, Qdrant, and Redis. No external internet connection required post-installation. | ✅ Done |
 
 ### Phase 2: Collaboration & Scale (Upcoming)
 | Feature | Description | Priority |
 |---------|-------------|----------|
-| **Citation Graph UI** | A visual node-based graph (React Flow) showing how the query connects to the answer and specific source documents. | High |
 | **Multi-Document Upload & Folders** | Support for bulk uploading ZIP files, connecting to local file servers (SMB/NFS), and organizing documents into Case Folders. | High |
 | **Advanced OCR Support** | Integrate local Tesseract OCR to handle scanned PDFs and image-based legal documents (very common in Indian courts). | High |
 | **User Authentication & RBAC** | Role-based access control. Ensure Junior Associates can only query documents they are authorized to see. | Medium |

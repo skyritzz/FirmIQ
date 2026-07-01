@@ -107,11 +107,11 @@ export default function AnswerPanel({
           )}
 
           {/* Streamed answer text */}
-          <div className="prose prose-invert max-w-none">
+          <div className="prose max-w-none text-firmiq-text-primary">
             {isStreaming ? (
               <StreamingText text={streamedAnswer} />
             ) : (
-              <div className="text-sm leading-relaxed text-firmiq-text-primary markdown-body">
+              <div className="text-[15px] leading-relaxed text-firmiq-text-primary markdown-body font-serif tracking-wide">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {result?.answer || streamedAnswer}
                 </ReactMarkdown>

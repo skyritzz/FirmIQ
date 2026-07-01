@@ -304,17 +304,25 @@ async def run_query_pipeline(
     # Yield citations
     import math
     sources = []
+    # Dynamic Logit Scaling:
+    # Find the maximum raw score to anchor the top document to a high match percentage (~90%)
+    raw_scores = []
+    for chunk in state.retrieved_chunks:
+        raw_scores.append(chunk.get("rerank_score", chunk.get("rrf_score", chunk.get("score", 0))))
+    max_raw_score = max(raw_scores) if raw_scores else 0
+    # Anchor peak to 2.2 logit (~90% match)
+    logit_shift = 2.2 - max_raw_score
+
     seen_docs_ui = set()
-    
     for chunk in state.retrieved_chunks:
         doc_id = chunk.get("document_id")
         if doc_id not in seen_docs_ui:
             seen_docs_ui.add(doc_id)
             
             raw_score = chunk.get("rerank_score", chunk.get("rrf_score", chunk.get("score", 0)))
-            # Apply sigmoid to raw logit score to map it to 0.0 - 1.0 probability
             try:
-                normalized_score = 1 / (1 + math.exp(-raw_score))
+                soft_logit = raw_score + logit_shift
+                normalized_score = 1 / (1 + math.exp(-soft_logit))
             except Exception:
                 normalized_score = 0.5
                 

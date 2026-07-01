@@ -2,6 +2,17 @@
 
 This document tracks significant changes, bug fixes, and architectural decisions made during the development of FirmIQ.
 
+## [1.1.0] - UX Redesign & Grounding Engine Fixes
+
+### Changed
+- **Premium UX Redesign**: Re-themed the entire frontend to use a high-end "Ivory & Burgundy" aesthetic. Upgraded typography to `Merriweather` (serif) to mimic authoritative legal briefs.
+- **SourceCard Redesign**: Migrated from squished row-based document displays to premium glass-morphism stacked cards (`rounded-2xl` with hover transitions).
+- **Relevance Badges vs % Match**: Replaced confusing mathematical `% Match` badges with qualitative UX tags (`High Relevance`, `Medium Relevance`, `Low Relevance`) to resolve deep-seated user confusion between Retrieval Match % and Generation Grounding %.
+
+### Fixed
+- **Citation Regex Bug**: Fixed a critical bug in `citation_agent.py` where complex alphanumeric legal citations (e.g., `[Doc1, p.3.2(a)]` or `[Doc1, p.3-4]`) were crashing the regex parser, resulting in a false `0% Grounded` score despite perfectly accurate LLM synthesis.
+- **Dynamic Logit Shifting**: Implemented mathematical dynamic logit scaling for the cross-encoder to anchor the most relevant retrieved document at a high subjective relevance (prior to swapping to qualitative tags), fixing a bug where perfect documents were receiving a 36% raw match score due to conservative BGE logits.
+
 ## [1.0.0] - Phase 1 Finalization
 
 ### Added

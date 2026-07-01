@@ -1,27 +1,19 @@
-import { useState, KeyboardEvent } from 'react';
+import React from 'react';
 import { Send, Sparkles } from 'lucide-react';
 import { useQueryStore } from '../../store/queryStore';
 
-interface QueryInputProps {
+interface Props {
   onSubmit: (query: string, language: string, filters?: Record<string, unknown>) => void;
   disabled?: boolean;
 }
 
-const languages = [
-  { code: 'en', label: 'EN' },
-  { code: 'hi', label: 'हिं' },
-  { code: 'mr', label: 'मर' },
-];
+export default function QueryInput({ onSubmit, disabled }: Props) {
+  const { currentQuery, setCurrentQuery, language, docTypeFilter, setDocTypeFilter } = useQueryStore();
 
-const docTypes = ['All', 'Contracts', 'Judgments', 'Briefs', 'Compliance'];
-
-export default function QueryInput({ onSubmit, disabled }: QueryInputProps) {
-  const { currentQuery, setCurrentQuery, language, setLanguage, docTypeFilter, setDocTypeFilter } =
-    useQueryStore();
-  const [isFocused, setIsFocused] = useState(false);
-
-  const handleSubmit = () => {
+  const handleSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     if (!currentQuery.trim() || disabled) return;
+
     const filters: Record<string, unknown> = {};
     if (docTypeFilter && docTypeFilter !== 'All') {
       filters.doc_type = docTypeFilter.toLowerCase().replace(/s$/, '');
@@ -29,88 +21,73 @@ export default function QueryInput({ onSubmit, disabled }: QueryInputProps) {
     onSubmit(currentQuery.trim(), language, Object.keys(filters).length ? filters : undefined);
   };
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-      e.preventDefault();
-      handleSubmit();
-    }
-  };
+  const filters = ['All', 'Contracts', 'Judgments', 'Briefs', 'Compliance'];
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-4">
-      {/* Main Input */}
-      <div
-        className={`relative rounded border transition-all duration-300 ${
-          isFocused
-            ? 'border-firmiq-accent/50 shadow-[0_0_30px_rgba(201,168,76,0.15)]'
-            : 'border-firmiq-border hover:border-firmiq-border/80'
-        } bg-firmiq-surface`}
-      >
-        <div className="flex items-start p-1">
-          <Sparkles className="w-5 h-5 text-firmiq-accent/60 mt-3.5 ml-3 flex-shrink-0" />
+    <div className="w-full">
+      <form onSubmit={handleSubmit} className="relative">
+        <div className="bg-white border border-firmiq-border focus-within:border-firmiq-accent focus-within:shadow-[0_4px_20px_rgba(127,29,29,0.08)] transition-all duration-300 flex items-start p-2 rounded-2xl shadow-sm">
+          <div className="p-3">
+            <Sparkles className="w-5 h-5 text-firmiq-accent/70" />
+          </div>
           <textarea
             value={currentQuery}
             onChange={(e) => setCurrentQuery(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            onKeyDown={handleKeyDown}
-            placeholder="Ask anything about your documents... e.g. What are the penalty clauses in the Sharma & Co agreement?"
-            className="flex-1 bg-transparent border-none outline-none resize-none text-firmiq-text-primary placeholder-firmiq-muted text-sm p-3 min-h-[60px] max-h-[200px]"
-            rows={2}
             disabled={disabled}
+            placeholder="Ask anything about your documents... e.g. What are the penalty clauses?"
+            className="flex-1 bg-transparent border-none focus:ring-0 resize-none h-16 py-3.5 px-2 text-[15px] text-firmiq-text-primary placeholder-firmiq-muted disabled:opacity-50 outline-none font-serif"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSubmit();
+              }
+            }}
           />
           <button
-            onClick={handleSubmit}
-            disabled={disabled || !currentQuery.trim()}
-            className={`mt-2 mr-2 p-2.5 rounded transition-all duration-200 ${
-              disabled || !currentQuery.trim()
-                ? 'bg-firmiq-muted/20 text-firmiq-muted cursor-not-allowed'
-                : 'bg-firmiq-accent hover:bg-firmiq-accent-hover text-white active:scale-95 shadow-lg shadow-firmiq-accent/20'
-            }`}
+            type="submit"
+            disabled={!currentQuery.trim() || disabled}
+            className="self-end p-3 mb-1.5 mr-1.5 bg-firmiq-surface hover:bg-firmiq-border text-firmiq-text-secondary disabled:opacity-50 transition-colors rounded-xl"
           >
             <Send className="w-4 h-4" />
           </button>
         </div>
-
-        {/* Bottom bar with language and shortcuts */}
-        <div className="flex items-center justify-between px-4 py-2 border-t border-firmiq-border/50">
-          {/* Language selector (temporarily disabled to focus on retrievals) */}
-          <div className="flex items-center gap-1">
-          </div>
-
-          <span className="text-xs text-firmiq-muted">
-            ⌘ + Enter to submit
-          </span>
+        
+        {/* Hotkey hint */}
+        <div className="absolute right-4 bottom-[-28px] text-[10px] text-firmiq-muted flex items-center gap-1.5 font-mono font-medium tracking-wide">
+          <span className="px-1 border border-firmiq-border rounded shadow-sm bg-white">⌘</span>
+          <span>+ Enter to submit</span>
         </div>
-      </div>
+      </form>
 
-      {/* Document Type Filters */}
-      <div className="flex items-center gap-2 justify-center">
-        {docTypes.map((type) => (
-          <button
-            key={type}
-            onClick={() => {
-              const newFilter = type === 'All' ? null : type;
-              if (docTypeFilter !== newFilter) {
+      {/* Filters */}
+      <div className="mt-8 flex justify-center gap-2">
+        {filters.map((f) => {
+          const isActive = (docTypeFilter === null && f === 'All') || docTypeFilter === f;
+          return (
+            <button
+              key={f}
+              type="button"
+              onClick={() => {
+                const newFilter = f === 'All' ? null : f;
                 setDocTypeFilter(newFilter);
                 if (currentQuery.trim() && !disabled) {
-                  const filters: Record<string, unknown> = {};
+                  const submitFilters: Record<string, unknown> = {};
                   if (newFilter && newFilter !== 'All') {
-                    filters.doc_type = newFilter.toLowerCase().replace(/s$/, '');
+                    submitFilters.doc_type = newFilter.toLowerCase().replace(/s$/, '');
                   }
-                  onSubmit(currentQuery.trim(), language, Object.keys(filters).length ? filters : undefined);
+                  onSubmit(currentQuery.trim(), language, Object.keys(submitFilters).length ? submitFilters : undefined);
                 }
-              }
-            }}
-            className={`px-3 py-1.5 rounded text-xs font-medium transition-all duration-200 ${
-              (docTypeFilter === null && type === 'All') || docTypeFilter === type
-                ? 'bg-firmiq-accent/15 text-firmiq-accent border border-firmiq-accent/30'
-                : 'bg-firmiq-surface text-firmiq-muted hover:text-firmiq-text-secondary border border-firmiq-border'
-            }`}
-          >
-            {type}
-          </button>
-        ))}
+              }}
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border ${
+                isActive
+                  ? 'bg-firmiq-accent text-white border-firmiq-accent shadow-sm'
+                  : 'bg-white text-firmiq-text-secondary border-firmiq-border hover:border-firmiq-accent/40 hover:text-firmiq-text-primary shadow-sm'
+              }`}
+            >
+              {f}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
