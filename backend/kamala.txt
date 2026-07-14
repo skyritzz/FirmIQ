@@ -1,0 +1,129 @@
+Query: What did the court hold on the primary issue in Dr Thongram Kamala Devi vs The Dhanamanjuri University?
+Running vector search...
+Running reranker...
+
+Top 15 Reranked chunks for Dr Thongram Kamala Devi vs The Dhanamanjuri University:
+
+--- Rank 1 (ID: 380093, Score: 0.7433) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+501 Of 2024]. • Notification dated 19/07/2024 was issued by Registrar, DMU whereby called all the
+candidates for viva-voce held on 30/07/2024 for the post of Assistant Professors in
+Botany and Physics. [...
+
+--- Rank 2 (ID: 380024, Score: 0.7666) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+v) To issue a writ of Mandamus or any other appropriate writ/ order/
+                   direction to consider for appointment of the petitioners to the post 
+                   Assistant Professors (Bota...
+
+--- Rank 3 (ID: 380000, Score: 0.7426) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+
+Thongram Kamala Devi Aged About 45 ... vs The
+Dhanamanjuri University on 9 April, 2026
+Author: A. Guneshwar Sharma
+Bench: A. Guneshwar Sharma
+                                      ...
+
+--- Rank 4 (ID: 380023, Score: 0.7624) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+3/1/2018-
+                   DMU/ADmn dated 29-02-2024(AT ANNEXURE-A/4) issued by the Vice-
+                   Chancellor, Dhanamanjuri University superseded by the Notification No
+                   3/1...
+
+--- Rank 5 (ID: 380067, Score: 0.7419) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+[38] Mr. HS Paonam, learned sr. counsel for the petitioners relies on the following case laws in
+support of his argument:
+1. National Institute of Mental Health and Neuro Sciences -vs- Dr. Kalyana Raman
+...
+
+--- Rank 6 (ID: 380128, Score: 0.7351) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+(vii) 'Vice Chancellor' has exclusive power to convene meeting of the authority of the University
+including that of Syndicate under Statute 3(iii), except for the situation contemplated under Statute
+7(i...
+
+--- Rank 7 (ID: 380091, Score: 0.7470) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+790 of 2023 whereby the Petitioners prayed for declaration of the results
+of for the post of Assistant Professors in Dhanamajuri University, Manipur. The
+Hon'ble High Court was pleased to pass an order d...
+
+--- Rank 8 (ID: 380095, Score: 0.7794) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+Therefore, the action of the authority of Dhanamanjuri
+University was not at all malafide and arbitrary. In this regard, the Dhanamanjuri
+University would submit that no appointment order was issued in c...
+
+--- Rank 9 (ID: 380096, Score: 0.7868) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+That, the Dhanamanjuri University would submit that selected candidate do not have
+an enforceable right to appointment and candidate do not acquire any right nearly
+because of applying for the selection ...
+
+--- Rank 10 (ID: 380022, Score: 0.7334) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+ii) To issue rule nisi calling upon the respondents to show cause as to wh
+                   prayer made by the petitioners shall not be granted in the facts and
+                   circumstances of the ...
+
+--- Rank 11 (ID: 380094, Score: 0.7393) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+• Dispute between the earlier Registrar and earlier Vice-chancellor in connection with
+tabulation mark sheets for the subject Botany and Physics • ‚ Necessary and proper
+party, Not impleaded - the writ p...
+
+--- Rank 12 (ID: 380106, Score: 0.7697) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+(xiv). Writ petition, i.e., WP(C) No. 691 of 2024: Moirangthem Bisheshwor Singh & Ors. State of
+Manipur & Ors. is pending before this Court challenging the additional appointment of Assistant
+Professors ...
+
+--- Rank 13 (ID: 380019, Score: 0.7484) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+Thongram Kamala Devi Aged About 45 ... vs The Dhanamanjuri University on 9 April, 2026
+Indian Kanoon - http://indiankanoon.org/doc/120734263/
+9
+
+--- Rank 14 (ID: 380026, Score: 0.7477) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+Thongram Kamala Devi Aged About 45 ... vs The Dhanamanjuri University on 9 April, 2026
+Indian Kanoon - http://indiankanoon.org/doc/120734263/
+12
+
+--- Rank 15 (ID: 380072, Score: 0.7480) ---
+Document: Dr. Thongram Kamala Devi Aged About 45 ... vs The
+Section: Bench: A. Guneshwar Sharma
+
+Thongram Kamala Devi Aged About 45 ... vs The Dhanamanjuri University on 9 April, 2026
+Indian Kanoon - http://indiankanoon.org/doc/120734263/
+35

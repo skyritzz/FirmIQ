@@ -7,12 +7,14 @@ import {
   Plus,
   Scale,
   Clock,
+  Table,
 } from 'lucide-react';
 import { useQueryStore } from '../../store/queryStore';
 
 const navItems = [
   { path: '/', icon: Search, label: 'Query' },
   { path: '/documents', icon: FileText, label: 'Documents' },
+  { path: '/extract', icon: Table, label: 'Extraction' },
   { path: '/analytics', icon: BarChart3, label: 'Analytics' },
 ];
 

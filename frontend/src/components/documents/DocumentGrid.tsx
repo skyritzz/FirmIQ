@@ -34,11 +34,11 @@ export default function DocumentGrid({ documents, onDelete, onRetry }: DocumentG
 
   return (
     <>
-      <div className="glass-card overflow-hidden bg-white shadow-sm border border-firmiq-border rounded-2xl">
+      <div className="glass-card overflow-hidden bg-white shadow-sm border border-[#EBE8E0] rounded-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse whitespace-nowrap">
             <thead>
-              <tr className="bg-[#FDFBF7] border-b border-firmiq-border/80">
+              <tr className="bg-[#FDFBF7] border-b-2 border-[#EBE8E0]">
                 <th className="py-3 px-4 text-xs font-bold text-firmiq-text-primary uppercase tracking-wider font-serif min-w-[350px]">Filename</th>
                 <th className="py-3 px-4 text-xs font-bold text-firmiq-text-primary uppercase tracking-wider font-serif">Upload Date</th>
                 <th className="py-3 px-4 text-xs font-bold text-firmiq-text-primary uppercase tracking-wider font-serif">Status</th>
@@ -49,7 +49,7 @@ export default function DocumentGrid({ documents, onDelete, onRetry }: DocumentG
                 <th className="py-3 px-4 text-xs font-bold text-firmiq-text-primary uppercase tracking-wider font-serif text-right min-w-[120px]">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-firmiq-border/50">
+            <tbody className="divide-y divide-[#EBE8E0]/70">
               {documents.map((doc) => {
                 const Icon = docTypeIcons[doc.doc_type] || File;
                 return (
@@ -136,9 +136,9 @@ export default function DocumentGrid({ documents, onDelete, onRetry }: DocumentG
             className="absolute inset-0 bg-black/20 backdrop-blur-sm transition-opacity"
             onClick={() => setSelectedDoc(null)}
           />
-          <div className="relative w-[440px] bg-[#FDFBF7] border-l border-firmiq-border h-full overflow-y-auto animate-slide-in shadow-2xl">
+          <div className="relative w-[440px] bg-[#FDFBF7] border-l-2 border-[#EBE8E0] h-full overflow-y-auto animate-slide-in shadow-2xl">
             <div className="p-8">
-              <div className="flex items-center justify-between mb-8 border-b border-firmiq-border pb-4">
+              <div className="flex items-center justify-between mb-8 border-b-2 border-[#EBE8E0] pb-4">
                 <h3 className="text-xl font-bold text-firmiq-text-primary font-serif">
                   Document Details
                 </h3>

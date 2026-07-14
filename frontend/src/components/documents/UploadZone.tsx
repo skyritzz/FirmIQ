@@ -55,10 +55,10 @@ export default function UploadZone({ onUpload }: UploadZoneProps) {
       }}
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
-      className={`relative border-2 border-dashed rounded p-8 text-center transition-all duration-300 cursor-pointer ${
+      className={`relative border border-dashed rounded-sm p-12 text-center transition-all duration-300 cursor-pointer bg-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] ${
         isDragging
-          ? 'border-firmiq-accent bg-firmiq-accent/5 scale-[1.01]'
-          : 'border-firmiq-border hover:border-firmiq-accent/30 hover:bg-firmiq-surface/50'
+          ? 'border-firmiq-accent bg-firmiq-accent/5 scale-[1.01] shadow-[0_8px_30px_-4px_rgba(127,29,29,0.08)]'
+          : 'border-firmiq-accent/40 hover:border-firmiq-accent/80 hover:shadow-[0_8px_30px_-4px_rgba(127,29,29,0.08)]'
       }`}
     >
       <input

@@ -56,6 +56,7 @@ def reciprocal_rank_fusion(
 
 async def hybrid_search(
     query: str,
+    hypothetical_excerpt: str = "",
     top_k: int = 10,
     filters: Optional[dict] = None,
 ) -> list[dict]:
@@ -85,7 +86,8 @@ async def hybrid_search(
     from fastapi.concurrency import run_in_threadpool
     
     try:
-        query_embedding = await run_in_threadpool(embed_query, query)
+        text_to_embed = hypothetical_excerpt if hypothetical_excerpt else query
+        query_embedding = await run_in_threadpool(embed_query, text_to_embed)
     except Exception as e:
         logger.error(f"Embedding failed: {e}")
         query_embedding = None
@@ -95,7 +97,7 @@ async def hybrid_search(
     if query_embedding:
         try:
             vector_results = await run_in_threadpool(
-                search_vectors, query_embedding, 20, filters
+                search_vectors, query_embedding, 50, filters
             )
             logger.info(f"  Vector search: {len(vector_results)} results")
         except Exception as e:
@@ -104,7 +106,7 @@ async def hybrid_search(
     # Step 3: BM25 search
     bm25_results = []
     try:
-        bm25_results = search_bm25(query, top_k=20, filters=filters)
+        bm25_results = search_bm25(query, top_k=50, filters=filters)
         logger.info(f"  BM25 search: {len(bm25_results)} results")
     except Exception as e:
         logger.error(f"BM25 search failed: {e}")

@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = "llama3.1:8b-instruct-q4_0"
 
     # Embeddings
-    EMBEDDING_MODEL: str = "BAAI/bge-m3"
+    EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
     EMBEDDING_DIM: int = 384
 
     # Reranker

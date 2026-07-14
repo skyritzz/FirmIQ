@@ -16,12 +16,15 @@ Source Documents:
 Based ONLY on the above source documents, provide a comprehensive answer with inline citations."""
 
 QUERY_ANALYSIS_PROMPT = """Analyze the following user query and extract key information for search retrieval.
-Respond ONLY with a valid JSON object matching this exact schema, with no markdown formatting or backticks:
-{
+Respond ONLY with a valid JSON object matching this exact schema, with no markdown formatting or backticks.
+
+
+Schema:
+{{
   "query_type": "factual | comparative | summary | timeline",
   "expanded_queries": ["alternative phrasing 1", "alternative phrasing 2 (if comparative)"],
-  "filters": {"doc_type": "contract|nda|judgment|brief|policy|null"}
-}
+  "filters": {{"doc_type": "contract|nda|judgment|brief|policy|null"}}
+}}
 
 Original query: {query}
 """

@@ -85,11 +85,17 @@ def search_bm25(query: str, top_k: int = 20, filters: Optional[dict] = None) -> 
     scores = _bm25_index.get_scores(tokenized_query)
 
     valid_indices = range(len(scores))
-    if filters and "doc_type" in filters and filters["doc_type"]:
-        valid_indices = [
-            i for i in valid_indices 
-            if _payloads[i].get("doc_type") == filters["doc_type"]
-        ]
+    if filters:
+        if "doc_type" in filters and filters["doc_type"]:
+            valid_indices = [
+                i for i in valid_indices 
+                if _payloads[i].get("doc_type") == filters["doc_type"]
+            ]
+        if "document_id" in filters and filters["document_id"]:
+            valid_indices = [
+                i for i in valid_indices 
+                if _payloads[i].get("document_id") == filters["document_id"]
+            ]
 
     # Get top-k indices
     top_indices = sorted(valid_indices, key=lambda i: scores[i], reverse=True)[:top_k]

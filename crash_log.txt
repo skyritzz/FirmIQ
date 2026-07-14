@@ -1,0 +1,1219 @@
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 18:38:24.806 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 18:38:36.207 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | Failed to parse judgment JSON: {
+api-1  |   "qualifier_analysis": 
+api-1  |     "post-probation: The source text explicitly supports this qualifier as it mentions termination notice period after either party may terminate this Agreement by providing 90 days' written notice to the other party.
+api-1  | termination: The source text explicitly supports this qualifier as it mentions termination in Section TERMINATION.
+api-1  | notice period: The source text explicitly supports this qualifier as it mentions termination notice period of 90 days.
+api-1  | ",
+api-1  |   "is_present": true,
+api-1  |   "validated_value": "90 days"
+api-1  | } - Invalid control character at: line 3 column 218 (char 244)
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:46305 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | Failed to parse judgment JSON: {
+api-1  |   "qualifier_analysis": 
+api-1  |     "post-probation" - The source text explicitly supports this qualifier as it mentions "Post-Probation: Either party may terminate with 90 days' written notice or payment in lieu thereof." (Section 5.2),
+api-1  |     "termination" - The source text explicitly supports this qualifier as it discusses termination procedures throughout Section 5,
+api-1  |     "notice period" - The source text explicitly supports this qualifier as it mentions the specific notice periods for post-probation termination, which is exactly what we're looking for.
+api-1  |   ,
+api-1  |   "is_present": true,
+api-1  |   "validated_value": "90 days"
+api-1  | } - Expecting ',' delimiter: line 3 column 22 (char 48)
+api-1  | INFO:     192.168.65.1:21143 - "POST /api/extract-table HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | Process SpawnProcess-1:
+api-1  | Traceback (most recent call last):
+api-1  |   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+api-1  |     self.run()
+api-1  |   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+api-1  |     self._target(*self._args, **self._kwargs)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+api-1  |     target(sockets=sockets)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 65, in run
+api-1  |     return asyncio.run(self.serve(sockets=sockets))
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+api-1  |     return runner.run(main)
+api-1  |            ^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+api-1  |     return self._loop.run_until_complete(task)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 69, in serve
+api-1  |     await self._serve(sockets)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 76, in _serve
+api-1  |     config.load()
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/config.py", line 434, in load
+api-1  |     self.loaded_app = import_from_string(self.app)
+api-1  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/importer.py", line 19, in import_from_string
+api-1  |     module = importlib.import_module(module_str)
+api-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+api-1  |     return _bootstrap._gcd_import(name[level:], package, level)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+api-1  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+api-1  |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+api-1  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+api-1  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+api-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+api-1  |   File "/app/main.py", line 11, in <module>
+api-1  |     from api.routes import documents, query, analytics, auth, extraction
+api-1  |   File "/app/api/routes/extraction.py", line 226
+api-1  |     combined_source_text = "
+api-1  |                            ^
+api-1  | SyntaxError: unterminated string literal (detected at line 226)
+[Kapi-1 has been recreated
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:29308 - "POST /api/extract-table HTTP/1.1" 500 Internal Server Error
+api-1  | ERROR:    Exception in ASGI application
+api-1  | Traceback (most recent call last):
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+api-1  |     result = await app(  # type: ignore[func-returns-value]
+api-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+api-1  |     return await self.app(scope, receive, send)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+api-1  |     await super().__call__(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 113, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 187, in __call__
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 165, in __call__
+api-1  |     await self.app(scope, receive, _send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 85, in __call__
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+api-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 715, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 735, in app
+api-1  |     await route.handle(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 288, in handle
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 76, in app
+api-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 73, in app
+api-1  |     response = await f(request)
+api-1  |                ^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 301, in app
+api-1  |     raw_response = await run_endpoint_function(
+api-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-1  |     return await dependant.call(**values)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 231, in extract_tabular_data
+api-1  |     from retrieval.llm import call_ollama
+api-1  | ModuleNotFoundError: No module named 'retrieval.llm'
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 18:50:33.388 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 18:50:35.493 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:41720 - "POST /api/extract-table HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [14]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [14]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 18:59:47.367 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 18:59:52.239 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | Failed to parse judgment JSON: To validate the extracted value "One month's notice" against the field "termination notice period", we need to break down the field into its core qualifiers and check if each qualifier is explicitly supported by the Source Text.
+api-1  | 
+api-1  | The core qualifiers for the field "termination notice period" are:
+api-1  | 
+api-1  | 1. "notice"
+api-1  | 2. "period"
+api-1  | 
+api-1  | Step 2: For EACH qualifier, check if it is explicitly supported by the Source Text.
+api-1  | 
+api-1  | - "notice": Supported (Section 25F(1) mentions "one month's notice in writing indicating the reasons for retrenchment")
+api-1  | - "period": Supported (The same section also mentions a "period of notice")
+api-1  | 
+api-1  | Step 3: If ANY qualifier is missing or contradicted, the field is NOT present.
+api-1  | 
+api-1  |  - Expecting value: line 1 column 1 (char 0)
+api-1  | Failed to parse judgment JSON: To validate the extracted value "probation period" against the source text, we need to break down the field name into its core qualifiers and check if each qualifier is explicitly supported by the source text.
+api-1  | 
+api-1  | The core qualifiers for "probation period" are:
+api-1  | 1. "period"
+api-1  | 2. "probation"
+api-1  | 
+api-1  | Step 1: Break the field name into its core qualifiers.
+api-1  | In this case, the core qualifiers are already identified as "period" and "probation".
+api-1  | 
+api-1  | Step 2: For EACH qualifier, check if it is explicitly supported by the Source Text.
+api-1  | - The source text mentions "the period of probation", which indicates that both "period" and "probation" are present in the source text.
+api-1  | 
+api-1  | Step 3: If ANY qualifier - Expecting value: line 1 column 1 (char 0)
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     172.18.0.2:57688 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | Failed to parse judgment JSON: To validate the extracted value "90 days" for the field "post-probation termination notice period", I will follow these steps:
+api-1  | 
+api-1  | Step 1: Break the field name into its core qualifiers.
+api-1  | The core qualifiers are:
+api-1  | - "termination notice period"
+api-1  | - "post-probation"
+api-1  | 
+api-1  | Step 2: For EACH qualifier, check if it is explicitly supported by the Source Text.
+api-1  | 
+api-1  | *   "termination notice period":
+api-1  |     *   The source text mentions "90 days' written notice" in Section TERMINATION (Document: SERVICE AGREEMENT), which matches this qualifier.
+api-1  |     *   Therefore, this qualifier is **supported**.
+api-1  | *   "post-probation":
+api-1  |     *   There is no mention of "post-probation" in the - Expecting value: line 1 column 1 (char 0)
+api-1  | Failed to parse judgment JSON: Here's the validation result:
+api-1  | 
+api-1  | **Step 1: Break the field name into its core qualifiers**
+api-1  | 
+api-1  | The field "indemnification cap" has two core qualifiers: "indemnification" and "cap".
+api-1  | 
+api-1  | **Step 2: For EACH qualifier, check if it is explicitly supported by the Source Text**
+api-1  | 
+api-1  | * "Indemnification": Yes, it's mentioned in Section 5.1 as a way for Target Company shareholders to indemnify Acquirer.
+api-1  | * "Cap": Yes, it's mentioned in Section 5.2 as the maximum indemnification liability limit.
+api-1  | 
+api-1  | **Step 3: If ANY qualifier is missing or contradicted, the field is NOT present**
+api-1  | 
+api-1  | Neither of the qualifiers is missing or contradicted, so the - Expecting value: line 1 column 1 (char 0)
+api-1  | Failed to parse judgment JSON: To validate the extracted value "probation period" with a value of "6 months", we'll follow these steps:
+api-1  | 
+api-1  | Step 1: Break the field name into its core qualifiers.
+api-1  | The core qualifier for this field is simply "probation".
+api-1  | 
+api-1  | Step 2: For EACH qualifier, check if it is explicitly supported by the Source Text.
+api-1  | In this case, the only qualifier is "probation". We need to find any mention of "probation" in the source text.
+api-1  | 
+api-1  | Step 3: If ANY qualifier is missing or contradicted, the field is NOT present.
+api-1  | We'll search for "probation" in the provided documents and sections.
+api-1  | 
+api-1  | After searching through the documents and sections:
+api-1  | 
+api-1  | - Document: EMPLOYMENT CONTRACT
+api-1  | Section: APPOINT - Expecting value: line 1 column 1 (char 0)
+api-1  | Failed to parse judgment JSON: To validate the extracted value "3 months' retainer fees" against the field "liquidated damages for delay", I will follow these steps:
+api-1  | 
+api-1  | Step 1: Break down the field into its core qualifiers.
+api-1  | - Qualifier 1: liquidated damages
+api-1  | - Qualifier 2: for delay
+api-1  | 
+api-1  | Step 2: For EACH qualifier, check if it is explicitly supported by the Source Text.
+api-1  | 
+api-1  | Qualifier 1: "liquidated damages" - The source text mentions "an amount equal to 3 months' retainer fees as liquidated damages." This matches the first qualifier.
+api-1  | - Supported: true
+api-1  | 
+api-1  | Qualifier 2: "for delay" - There is no mention of "delay" in relation to liquidated damages. However, there are - Expecting value: line 1 column 1 (char 0)
+api-1  | Failed to parse judgment JSON: To validate the extracted value, we need to break down the field name into its core qualifiers and check if each qualifier is explicitly supported by the Source Text.
+api-1  | 
+api-1  | Field: post-probation termination notice period
+api-1  | 
+api-1  | Core Qualifiers:
+api-1  | 1. "post-probation"
+api-1  | 2. "termination notice period"
+api-1  | 
+api-1  | Step 1: Break the field name into its core qualifiers.
+api-1  | The extracted value is "90 days", which corresponds to the "notice period" part of the qualifier.
+api-1  | 
+api-1  | Step 2: For EACH qualifier, check if it is explicitly supported by the Source Text.
+api-1  | 1. "post-probation": Supported (Section 5.2 mentions "Post-Probation")
+api-1  | 2. "termination notice period": Partially supported (The contract mentions termination - Expecting value: line 1 column 1 (char 0)
+api-1  | INFO:     192.168.65.1:63415 - "POST /api/extract-table HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 19:07:34.609 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 19:07:46.313 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:42221 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:57691 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:37283 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:17376 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:55540 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:53766 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54094 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38232 - "POST /api/documents/upload HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38240 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38248 - "POST /api/documents/upload HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38258 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38270 - "POST /api/documents/upload HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38272 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38280 - "POST /api/documents/upload HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38290 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38296 - "POST /api/documents/upload HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38298 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38302 - "POST /api/documents/upload HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38306 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38314 - "POST /api/documents/upload HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38318 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38332 - "POST /api/documents/upload HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38336 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38350 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38366 - "GET /api/documents/ HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [14]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     172.18.0.2:45090 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45102 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:35756 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:35768 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:35772 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45738 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45754 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45770 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42426 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42436 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38376 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38388 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | 2026-07-11 19:18:32.779 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 19:18:38.983 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | INFO:     172.18.0.2:38400 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:32948 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:32958 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:32966 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59162 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59166 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42704 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42712 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42724 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58190 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58194 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59196 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59198 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59212 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53164 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53180 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53186 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53196 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:37848 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:37858 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44606 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44612 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44616 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49712 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49720 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53436 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53446 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53454 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34222 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34228 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58724 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58726 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58734 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59610 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59616 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34744 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34748 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34750 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43260 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43274 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54618 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54634 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54636 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58574 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58582 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:50448 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:50462 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:50470 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34040 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34044 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:52912 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:52920 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:52926 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:51728 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:51740 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43272 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43274 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43290 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59244 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59260 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:57238 - "POST /api/extract-table HTTP/1.1" 500 Internal Server Error
+api-1  | ERROR:    Exception in ASGI application
+api-1  | Traceback (most recent call last):
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_transports/default.py", line 69, in map_httpcore_exceptions
+api-1  |     yield
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_transports/default.py", line 373, in handle_async_request
+api-1  |     resp = await self._pool.handle_async_request(req)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+api-1  |     raise exc from None
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+api-1  |     response = await connection.handle_async_request(
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/connection.py", line 103, in handle_async_request
+api-1  |     return await self._connection.handle_async_request(request)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/http11.py", line 136, in handle_async_request
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/http11.py", line 106, in handle_async_request
+api-1  |     ) = await self._receive_response_headers(**kwargs)
+api-1  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/http11.py", line 177, in _receive_response_headers
+api-1  |     event = await self._receive_event(timeout=timeout)
+api-1  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/http11.py", line 217, in _receive_event
+api-1  |     data = await self._network_stream.read(
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_backends/anyio.py", line 32, in read
+api-1  |     with map_exceptions(exc_map):
+api-1  |   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+api-1  |     self.gen.throw(typ, value, traceback)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+api-1  |     raise to_exc(exc) from exc
+api-1  | httpcore.ReadTimeout
+api-1  | 
+api-1  | The above exception was the direct cause of the following exception:
+api-1  | 
+api-1  | Traceback (most recent call last):
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+api-1  |     result = await app(  # type: ignore[func-returns-value]
+api-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+api-1  |     return await self.app(scope, receive, send)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+api-1  |     await super().__call__(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 113, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 187, in __call__
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 165, in __call__
+api-1  |     await self.app(scope, receive, _send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 85, in __call__
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+api-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 715, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 735, in app
+api-1  |     await route.handle(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 288, in handle
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 76, in app
+api-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 73, in app
+api-1  |     response = await f(request)
+api-1  |                ^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 301, in app
+api-1  |     raw_response = await run_endpoint_function(
+api-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-1  |     return await dependant.call(**values)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 231, in extract_tabular_data
+api-1  |     results = await asyncio.gather(*tasks)
+api-1  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 150, in extract_field_for_document
+api-1  |     judgment_response = await call_ollama(
+api-1  |                         ^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/agents/query_agent.py", line 99, in call_ollama
+api-1  |     response = await client.post(url, json=payload)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1892, in post
+api-1  |     return await self.request(
+api-1  |            ^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1574, in request
+api-1  |     return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1661, in send
+api-1  |     response = await self._send_handling_auth(
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1689, in _send_handling_auth
+api-1  |     response = await self._send_handling_redirects(
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1726, in _send_handling_redirects
+api-1  |     response = await self._send_single_request(request)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1763, in _send_single_request
+api-1  |     response = await transport.handle_async_request(request)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_transports/default.py", line 372, in handle_async_request
+api-1  |     with map_httpcore_exceptions():
+api-1  |   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+api-1  |     self.gen.throw(typ, value, traceback)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_transports/default.py", line 86, in map_httpcore_exceptions
+api-1  |     raise mapped_exc(message) from exc
+api-1  | httpx.ReadTimeout
+api-1  | INFO:     172.18.0.2:45972 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45978 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45990 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43194 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43206 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53794 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53804 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53816 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:33208 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:33218 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:39294 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:39300 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:39306 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59858 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59874 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:41980 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:41982 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:41994 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34674 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34680 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54532 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54544 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54558 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:55142 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:55152 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49154 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49162 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49170 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43084 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43100 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:36508 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:37057 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:36510 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49508 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:52007 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49518 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49524 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:59763 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:33150 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:33162 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:26427 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45018 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45028 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45042 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:40368 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:40372 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:52212 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:52228 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:52230 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38628 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38636 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53310 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53324 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53340 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45322 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45338 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45198 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45210 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45220 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:35030 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:35032 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38270 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38284 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38288 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49324 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49338 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54816 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54832 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54836 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47826 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47830 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:55014 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:55026 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:55034 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42702 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42706 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59864 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59878 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59892 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49862 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49874 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:40110 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:40124 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:40138 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:36134 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:36144 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53996 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54004 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54020 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47270 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47272 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44554 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44560 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44564 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47166 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47172 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:57340 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:57342 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:57344 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:48138 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:48146 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58378 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58388 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58392 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:46040 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:46044 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:51952 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:51962 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:51966 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53832 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53848 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:36304 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:36312 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:36318 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58882 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:58884 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45402 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45414 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45426 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45404 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45418 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:35002 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:35012 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:35020 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47214 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47218 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:50632 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:50636 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:50652 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44780 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44794 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44804 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:39768 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:39778 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:56188 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:56194 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:56204 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42782 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42786 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49188 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49200 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:49208 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34598 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34602 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47192 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47196 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47204 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59850 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59860 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43612 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43618 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43622 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:50634 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:50650 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38656 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38666 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:38680 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:41088 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:41100 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45968 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45982 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45992 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59770 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59778 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53144 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53156 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53160 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53486 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:53500 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:37898 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:37902 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:37904 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44682 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:44698 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45906 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45908 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:45922 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:60730 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:60732 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34918 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34934 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:34936 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43548 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:43562 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:56028 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:56032 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:56034 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54554 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54568 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54578 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:54582 - "DELETE /api/documents/19 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59122 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59124 - "DELETE /api/documents/17 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59130 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59140 - "DELETE /api/documents/13 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:59148 - "GET /api/documents/ HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [14]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | WARNING:  WatchFiles detected changes in 'scripts/reingest_stale.py'. Reloading...
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [51]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [51]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [7]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 19:58:35.744 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 19:58:40.278 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+[Kapi-1 has been recreated
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:01:06.909 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:01:20.882 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:38318 - "POST /api/extract-table HTTP/1.1" 500 Internal Server Error
+api-1  | ERROR:    Exception in ASGI application
+api-1  | Traceback (most recent call last):
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_transports/default.py", line 69, in map_httpcore_exceptions
+api-1  |     yield
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_transports/default.py", line 373, in handle_async_request
+api-1  |     resp = await self._pool.handle_async_request(req)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+api-1  |     raise exc from None
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+api-1  |     response = await connection.handle_async_request(
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/connection.py", line 103, in handle_async_request
+api-1  |     return await self._connection.handle_async_request(request)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/http11.py", line 136, in handle_async_request
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/http11.py", line 106, in handle_async_request
+api-1  |     ) = await self._receive_response_headers(**kwargs)
+api-1  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/http11.py", line 177, in _receive_response_headers
+api-1  |     event = await self._receive_event(timeout=timeout)
+api-1  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_async/http11.py", line 217, in _receive_event
+api-1  |     data = await self._network_stream.read(
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_backends/anyio.py", line 32, in read
+api-1  |     with map_exceptions(exc_map):
+api-1  |   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+api-1  |     self.gen.throw(typ, value, traceback)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+api-1  |     raise to_exc(exc) from exc
+api-1  | httpcore.ReadTimeout
+api-1  | 
+api-1  | The above exception was the direct cause of the following exception:
+api-1  | 
+api-1  | Traceback (most recent call last):
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+api-1  |     result = await app(  # type: ignore[func-returns-value]
+api-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+api-1  |     return await self.app(scope, receive, send)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+api-1  |     await super().__call__(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 113, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 187, in __call__
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 165, in __call__
+api-1  |     await self.app(scope, receive, _send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 85, in __call__
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+api-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 715, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 735, in app
+api-1  |     await route.handle(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 288, in handle
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 76, in app
+api-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 73, in app
+api-1  |     response = await f(request)
+api-1  |                ^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 301, in app
+api-1  |     raw_response = await run_endpoint_function(
+api-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-1  |     return await dependant.call(**values)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 248, in extract_tabular_data
+api-1  |     results = await asyncio.gather(*tasks)
+api-1  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 152, in extract_field_for_document
+api-1  |     judgment_response = await call_ollama(
+api-1  |                         ^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/agents/query_agent.py", line 99, in call_ollama
+api-1  |     response = await client.post(url, json=payload)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1892, in post
+api-1  |     return await self.request(
+api-1  |            ^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1574, in request
+api-1  |     return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1661, in send
+api-1  |     response = await self._send_handling_auth(
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1689, in _send_handling_auth
+api-1  |     response = await self._send_handling_redirects(
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1726, in _send_handling_redirects
+api-1  |     response = await self._send_single_request(request)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_client.py", line 1763, in _send_single_request
+api-1  |     response = await transport.handle_async_request(request)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_transports/default.py", line 372, in handle_async_request
+api-1  |     with map_httpcore_exceptions():
+api-1  |   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+api-1  |     self.gen.throw(typ, value, traceback)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/httpx/_transports/default.py", line 86, in map_httpcore_exceptions
+api-1  |     raise mapped_exc(message) from exc
+api-1  | httpx.ReadTimeout
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [7]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:07:55.034 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:08:16.231 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:62583 - "POST /api/extract-table HTTP/1.1" 500 Internal Server Error
+api-1  | ERROR:    Exception in ASGI application
+api-1  | Traceback (most recent call last):
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+api-1  |     result = await app(  # type: ignore[func-returns-value]
+api-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+api-1  |     return await self.app(scope, receive, send)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+api-1  |     await super().__call__(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 113, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 187, in __call__
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 165, in __call__
+api-1  |     await self.app(scope, receive, _send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 85, in __call__
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+api-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 715, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 735, in app
+api-1  |     await route.handle(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 288, in handle
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 76, in app
+api-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 73, in app
+api-1  |     response = await f(request)
+api-1  |                ^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 301, in app
+api-1  |     raw_response = await run_endpoint_function(
+api-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-1  |     return await dependant.call(**values)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 248, in extract_tabular_data
+api-1  |     results = await asyncio.gather(*tasks)
+api-1  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 196, in extract_field_for_document
+api-1  |     confidence=1.0 if confidence == "Found" else 0.0,
+api-1  |                                                  ^^^
+api-1  | UnboundLocalError: cannot access local variable 'is_present' where it is not associated with a value
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [7]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:13:26.187 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:13:38.537 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:29237 - "POST /api/extract-table HTTP/1.1" 500 Internal Server Error
+api-1  | ERROR:    Exception in ASGI application
+api-1  | Traceback (most recent call last):
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+api-1  |     result = await app(  # type: ignore[func-returns-value]
+api-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+api-1  |     return await self.app(scope, receive, send)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+api-1  |     await super().__call__(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 113, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 187, in __call__
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 165, in __call__
+api-1  |     await self.app(scope, receive, _send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 85, in __call__
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+api-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 715, in __call__
+api-1  |     await self.middleware_stack(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 735, in app
+api-1  |     await route.handle(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 288, in handle
+api-1  |     await self.app(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 76, in app
+api-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 62, in wrapped_app
+api-1  |     raise exc
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+api-1  |     await app(scope, receive, sender)
+api-1  |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 73, in app
+api-1  |     response = await f(request)
+api-1  |                ^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 301, in app
+api-1  |     raw_response = await run_endpoint_function(
+api-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-1  |     return await dependant.call(**values)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 250, in extract_tabular_data
+api-1  |     results = await asyncio.gather(*tasks)
+api-1  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/app/api/routes/extraction.py", line 198, in extract_field_for_document
+api-1  |     confidence=1.0 if confidence == "Found" else 0.0,
+api-1  |                                                  ^^^
+api-1  | UnboundLocalError: cannot access local variable 'is_present' where it is not associated with a value
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:15:28.326 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:15:31.730 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:64744 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:51266 - "GET /api/documents/ HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for connections to close. (CTRL+C to force quit)
+[Kapi-1 exited with code 137
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:33:16.077 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:33:26.309 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:38251 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:41804 - "PATCH /api/extraction-logs/5/review HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:31085 - "PATCH /api/extraction-logs/5/review HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:27489 - "PATCH /api/extraction-logs/5/review HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0 (restarting)
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:41:33.372 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:41:37.495 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:45384 - "POST /api/extract-table HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:43:45.991 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:43:58.120 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | Failed to save extraction logs batch: Simulated DB failure for testing
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:34306 - "POST /api/extract-table HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:50:45.186 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:50:54.349 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:64415 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:22542 - "PATCH /api/extraction-logs/7/review HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:45837 - "PATCH /api/extraction-logs/None/review HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     192.168.65.1:53724 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:53889 - "PATCH /api/extraction-logs/8/review HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:24372 - "PATCH /api/extraction-logs/9/review HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:23900 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:33324 - "PATCH /api/extraction-logs/10/review HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:60735 - "PATCH /api/extraction-logs/11/review HTTP/1.1" 200 OK
+[Kapi-1 has been recreated
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [8]
+api-1  | INFO:     Stopping reloader process [1]
+[Kapi-1 exited with code 0
+api-1  | INFO:     Will watch for changes in these directories: ['/app']
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     Started reloader process [1] using WatchFiles
+api-1  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | 2026-07-11 20:57:41.408 | INFO     | retrieval.reranker:get_reranker:21 - Loading FastEmbed BGE reranker model...
+api-1  | 2026-07-11 20:57:56.167 | INFO     | retrieval.reranker:get_reranker:23 - ✅ FastEmbed BGE reranker loaded successfully
+api-1  | ⏳ Preloading embedding model (this may take a few minutes)...
+api-1  | ✅ Embedding model preloaded
+api-1  | ⏳ Loading BM25 index from Qdrant...
+api-1  | ✅ BM25 index loaded
+api-1  | ✅ FirmIQ API started successfully
+api-1  | INFO:     192.168.65.1:62017 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:17961 - "PATCH /api/extraction-logs/12/review HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:21749 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:42126 - "GET /api/documents/ HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:60346 - "POST /api/extract-table HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.2:47854 - "POST /api/extract-table HTTP/1.1" 200 OK

@@ -1,0 +1,126 @@
+Query: What did the court hold on the primary issue in Mayura Maru vs State Of Maharashtra?
+Running vector search...
+Running reranker...
+
+Top 15 Reranked chunks for Mayura Maru vs State Of Maharashtra:
+
+--- Rank 1 (ID: 410098, Score: 0.7982) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+This Court has, from time to time, taken cognizance of buildings constructed in
+violation of municipal and other laws and emphasized that no compromise should be
+made with the town planning sche...
+
+--- Rank 2 (ID: 410101, Score: 0.8109) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+Housing Society Ltd. State
+of Maharashtra[(1991) 3 SCC 341] , G.N. Khajuria v. DDA [(1995) 5 SCC 762] , Manju
+Bhatia v. NDMC [(1997) 6 SCC 370] , M.I. Builders (P) Ltd. Radhey Shyam Sahu
+[(1999)...
+
+--- Rank 3 (ID: 410040, Score: 0.7926) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+He submitted that clauses (a) and (b) of sub-section 1 of
+section 53 will have to be harmoniously construed. Anomaly can be removed by reading down clause
+(a) of sub-section 1 of section 53 by s...
+
+--- Rank 4 (ID: 410036, Score: 0.7942) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+He submitted that a power is conferred on the
+State Government to permit regularization of the structures within the jurisdiction of different
+Planning Authorities by imposing different terms an...
+
+--- Rank 5 (ID: 410079, Score: 0.7934) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+In
+the case of Shashikant Laxman Kale v. Union of India32, the Apex Court held thus:
+"15. It is first necessary to discern the true purpose or object of the impugned
+enactment because it is only...
+
+--- Rank 6 (ID: 410042, Score: 0.8077) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+He also
+relied upon the decision of the Apex Court in the case of Mark Netto vs. State of Kerala21. He
+submitted that the Court will have to presume that the legislature understands and apprecia...
+
+--- Rank 7 (ID: 410067, Score: 0.8084) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+Arif v. Supreme
+Court of India, (2014) 9 SCC 737 : (2014) 5 SCC (Cri) 408] has held, following the celebrated
+Maneka Gandhi [Maneka Gandhi v. Union of India, (1978) 1 SCC 248] , as follows: (Moh...
+
+--- Rank 8 (ID: 410052, Score: 0.7971) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+When, in a matter arising under Article 21, the person aggrieved is found to have
+been totally deprived of his personal liberty or is being deprived of his right to life,
+the burden of proving t...
+
+--- Rank 9 (ID: 410004, Score: 0.7978) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+The issue is whether the concept of town planning will be thrown to winds if the
+said provision is implemented. The contention is that the very concept of town planning is sought to
+Mayura Maru ...
+
+--- Rank 10 (ID: 410003, Score: 0.8361) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+Vivek Velankar                                      ...Petitioner  
+  vs. State of Maharashtra & Others                       ...Respondents
+::: Uploaded on - 03/11/2018               ::: Downlo...
+
+--- Rank 11 (ID: 410021, Score: 0.7975) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+Sanction of prosecution - No prosecution for any offence punishable under this Act or rules
+made thereunder shall be instituted or no prosecution instituted shall be withdrawn except with the
+pr...
+
+--- Rank 12 (ID: 410104, Score: 0.8300) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+(a) proposals for allocating the use of land for purposes, such as residential,
+industrial, commercial, agricultural, recreational ;
+(b) proposals for designation of land for public purpose, suc...
+
+--- Rank 13 (ID: 410138, Score: 0.8013) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+24 Simply because the mode of regularization adopted by the State Legislature could be made in a
+better way or in a stricter way, for that reason, this Court sitting in a jurisdiction under Arti...
+
+--- Rank 14 (ID: 410148, Score: 0.8152) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+(V) We direct CIDCO, MIDC and Navi Mumbai Municipal Corporation to carry out a
+survey within their respective jurisdictions as Planning Authorities for identifying
+and locating the total number ...
+
+--- Rank 15 (ID: 410032, Score: 0.8022) ---
+Document: Mayura Maru vs State Of Maharashtra, Through Urban ... on 2
+Section: Bench: A.S.Oka, A.K.Menon
+
+State of Maharashtra and others4, Dipak K. Mukherjee vs. Kolkatta
+Municipal Corporation5, Consumer Action Group vs. State of Tamil Nadu and others 6. He 1 (1995)
+2 SCC 577 2 2004 (6) SCC 588 3 2...

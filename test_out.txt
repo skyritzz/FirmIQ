@@ -1,0 +1,19 @@
+Running Synthetic Contracts Extraction Test...
+Document IDs: [1, 4, 5]
+Fields: ['indemnification cap', 'post-probation termination notice period', 'probation period', 'liquidated damages for delay']
+Extraction completed in 70.8s
+
+Document (ID)        | Field                          | Expected                       | Extracted                      | Match?
+-----------------------------------------------------------------------------------------------------------------------------
+Doc 1                | indemnification cap            | [Not Found]                    | [Not Found]                    | Y
+Doc 1                | post-probation termination notice period | [Not Found]                    | [Not Found]                    | Y
+Doc 1                | probation period               | [Not Found]                    | [Not Found]                    | Y
+Doc 1                | liquidated damages for delay   | [Not Found]                    | 3 months' retainer fees        | N
+Doc 4                | indemnification cap            | 20% of the total considerat... | 20%                            | N
+Doc 4                | post-probation termination notice period | [Not Found]                    | [Not Found]                    | Y
+Doc 4                | probation period               | [Not Found]                    | [Not Found]                    | Y
+Doc 4                | liquidated damages for delay   | [Not Found]                    | [Not Found]                    | Y
+Doc 5                | indemnification cap            | [Not Found]                    | [Not Found]                    | Y
+Doc 5                | post-probation termination notice period | 90 days' written notice        | 90 days                        | Y
+Doc 5                | probation period               | 6 months                       | 6 months                       | Y
+Doc 5                | liquidated damages for delay   | [Not Found]                    | [Not Found]                    | Y

@@ -1,0 +1,127 @@
+Query: What did the court hold on the primary issue in Ved Parkash Kharbanda vs Vimal Bindal?
+Running vector search...
+Running reranker...
+
+Top 15 Reranked chunks for Ved Parkash Kharbanda vs Vimal Bindal:
+
+--- Rank 1 (ID: 420006, Score: 0.7898) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+forfeiture of earnest money. 3.9 The plaintiff was never ready and willing to perform his part of
+contract. The plaintiff was not having sufficient funds to make the payment of the balance sale
+consideration...
+
+--- Rank 2 (ID: 420015, Score: 0.7903) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+The appellant and his family members have no property other than
+the suit property and they would be rendered homeless in the event of specific performance. The
+appellant has referred to and relied upon Rang...
+
+--- Rank 3 (ID: 420000, Score: 0.8526) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+
+Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Author: J.R. Midha
+Bench: J.R. Midha
+*        IN THE HIGH COURT OF DELHI AT NEW DELHI
+                         +   ...
+
+--- Rank 4 (ID: 420020, Score: 0.7909) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+at a contest between two parties and declare at the end of the combat who has won
+and who has lost and that there is a legal duty of his own, independent of the parties,
+to take an active role in the proceed...
+
+--- Rank 5 (ID: 420008, Score: 0.8016) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+property from the defendant:-
+D.D.No. Dated         Amount           Bank
+099082           14.10.96      `40,000/-        State    Bank     of
+099083           14.10.96      `40,000/-        Patiala,
+099084 ...
+
+--- Rank 6 (ID: 420130, Score: 0.7829) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+The defendant has withheld the best evidence in the
+form of original agreement dated 7th September, 1996. „  The defendant has pleaded the frustration
+of the agreement dated 7th September, 1996 and the loss ...
+
+--- Rank 7 (ID: 420014, Score: 0.7935) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+(c) No notice whatsoever was issued by the plaintiff to the defendant on 30th
+October, 1996 or at any time thereafter. (d) The demand drafts for `10,25,000/- were cancelled within one week without even
+infor...
+
+--- Rank 8 (ID: 420117, Score: 0.7941) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+„  The party who seeks specific performance being an equitable relief must come to the Court with
+clean hands. In other words, the party who makes false allegations does not come with clean hands
+and is not ...
+
+--- Rank 9 (ID: 420016, Score: 0.7893) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+has deposited the balance sale consideration of `10,75,000/- with the learned Trial Court as back as
+15th December, 2006 in terms of the impugned judgment and decree. Response of the Plaintiff to the Grounds...
+
+--- Rank 10 (ID: 420127, Score: 0.7857) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+defendant or the willingness of the plaintiff to buy the suit property. „  Even during the course of the hearing, the defendant could not give any justification as to why the
+plaintiff did not issue any noti...
+
+--- Rank 11 (ID: 420122, Score: 0.7957) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+Finding „  On consideration of all the matters before the Court as defined in Section 3 of the Indian
+Evidence Act, including the statement of witness, admission of parties, the documents proved in
+evidence ...
+
+--- Rank 12 (ID: 420003, Score: 0.7872) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+2.11 The plaintiff has always been ready and willing and is still ready and willing to perform her part
+of the contract. 2.12 The defendant has no right to cancel the agreement or to forfeit the earnest
+mone...
+
+--- Rank 13 (ID: 420005, Score: 0.7821) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+The defendant being a bank employee, got afraid and under police pressure and threats, made some
+writing on the back of the agreement as per the dictation of the police and the husband of the
+plaintiff. The ...
+
+--- Rank 14 (ID: 420004, Score: 0.7974) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+3.2 The plaintiff was not having the entire sale consideration and, therefore, she requested the
+defendant to accept additional amount of `50,000/- on 22nd August, 1996 and to extend the
+payment of the balan...
+
+--- Rank 15 (ID: 420124, Score: 0.7828) ---
+Document: Ved Parkash Kharbanda vs Vimal Bindal on 8 March, 2013
+Section: Bench: J.R. Midha
+
+„  As per the addresses given in the memo of parties, both the parties are residing in close vicinity in
+the same locality. The plaintiff is the resident of 29, Ram Nagar, Delhi-110051 whereas the
+defendant ...

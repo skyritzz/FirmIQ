@@ -1,0 +1,161 @@
+{
+  "identity_checks": 64,
+  "identity_failures": 0,
+  "mean_nohyde_precision": 0.4933,
+  "mean_hyde_precision": 0.4933,
+  "wins": 2,
+  "losses": 2,
+  "ties": 11,
+  "per_query": [
+    {
+      "query": "Which agreement has stricter termination penalties \u2014 the Service Agreement or the Employment Contract?",
+      "nohyde_precision": 0.6,
+      "hyde_precision": 0.6,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 5,
+      "hyde_unique_chunks": 0,
+      "nohyde_unique_chunks": 0
+    },
+    {
+      "query": "Compare the dispute resolution mechanisms across the Service Agreement and the Merger Agreement.",
+      "nohyde_precision": 0.2,
+      "hyde_precision": 0.2,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 4,
+      "hyde_unique_chunks": 1,
+      "nohyde_unique_chunks": 1
+    },
+    {
+      "query": "Are the non-compete periods consistent between the Employment Contract and the Merger Agreement?",
+      "nohyde_precision": 0.6,
+      "hyde_precision": 0.6,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 4,
+      "hyde_unique_chunks": 1,
+      "nohyde_unique_chunks": 1
+    },
+    {
+      "query": "If the employee resigns during the non-compete period, what financial consequences arise from both the Employment Contract and any related clauses?",
+      "nohyde_precision": 0.4,
+      "hyde_precision": 0.2,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 5,
+      "hyde_unique_chunks": 0,
+      "nohyde_unique_chunks": 0
+    },
+    {
+      "query": "Could the findings in the Delhi HC judgment about Section 68 additions affect the tax compliance posture of a company undergoing the InnoTech merger?",
+      "nohyde_precision": 0.2,
+      "hyde_precision": 0.4,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 4,
+      "hyde_unique_chunks": 1,
+      "nohyde_unique_chunks": 1
+    },
+    {
+      "query": "If BlueStar Financial Services were being acquired, would the SEBI compliance audit findings constitute a material adverse effect under the Merger Agreement?",
+      "nohyde_precision": 1.0,
+      "hyde_precision": 1.0,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 5,
+      "hyde_unique_chunks": 0,
+      "nohyde_unique_chunks": 0
+    },
+    {
+      "query": "Is there any document in the corpus that explicitly addresses data privacy or GDPR compliance?",
+      "nohyde_precision": 0.6,
+      "hyde_precision": 0.6,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 4,
+      "hyde_unique_chunks": 1,
+      "nohyde_unique_chunks": 1
+    },
+    {
+      "query": "Which of the agreements does NOT include an arbitration clause?",
+      "nohyde_precision": 0.4,
+      "hyde_precision": 0.4,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 4,
+      "hyde_unique_chunks": 1,
+      "nohyde_unique_chunks": 1
+    },
+    {
+      "query": "Are there any documents that contradict each other on the topic of intellectual property ownership?",
+      "nohyde_precision": 0.4,
+      "hyde_precision": 0.4,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 4,
+      "hyde_unique_chunks": 1,
+      "nohyde_unique_chunks": 1
+    },
+    {
+      "query": "What would happen legally if the Service Provider under the Sharma Associates agreement also had an employment contract with the same client?",
+      "nohyde_precision": 0.4,
+      "hyde_precision": 0.4,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 4,
+      "hyde_unique_chunks": 1,
+      "nohyde_unique_chunks": 1
+    },
+    {
+      "query": "If the Assessing Officer fails to pass a fresh order by the court-mandated deadline, what are the legal consequences?",
+      "nohyde_precision": 0.6,
+      "hyde_precision": 0.6,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 5,
+      "hyde_unique_chunks": 0,
+      "nohyde_unique_chunks": 0
+    },
+    {
+      "query": "Based on the SEBI audit findings, what is the most likely regulatory action if the broker does not remediate the KYC re-verification delays?",
+      "nohyde_precision": 0.4,
+      "hyde_precision": 0.4,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 2,
+      "hyde_unique_chunks": 3,
+      "nohyde_unique_chunks": 3
+    },
+    {
+      "query": "List all time-bound obligations across the Merger Agreement and identify which ones have the shortest compliance window.",
+      "nohyde_precision": 0.6,
+      "hyde_precision": 0.8,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 4,
+      "hyde_unique_chunks": 1,
+      "nohyde_unique_chunks": 1
+    },
+    {
+      "query": "If the merger closes today, which representations and warranties would expire first?",
+      "nohyde_precision": 0.8,
+      "hyde_precision": 0.6,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 5,
+      "hyde_unique_chunks": 0,
+      "nohyde_unique_chunks": 0
+    },
+    {
+      "query": "Draft a risk summary covering the top 3 legal risks for a hypothetical firm that holds all five documents in this corpus.",
+      "nohyde_precision": 0.2,
+      "hyde_precision": 0.2,
+      "nohyde_top5_count": 5,
+      "hyde_top5_count": 5,
+      "overlap_chunks": 5,
+      "hyde_unique_chunks": 0,
+      "nohyde_unique_chunks": 0
+    }
+  ]
+}

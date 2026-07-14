@@ -16,8 +16,11 @@ export default function SourceCard({ source, index }: SourceCardProps) {
         {/* Header Row */}
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            {/* Citation Number */}
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-firmiq-accent/10 text-firmiq-accent font-bold font-mono text-sm border border-firmiq-accent/20 shadow-sm flex-shrink-0 mt-0.5">
+            {/* Citation Number / Rank */}
+            <div 
+              className="flex items-center justify-center w-8 h-8 rounded-lg bg-firmiq-accent/10 text-firmiq-accent font-bold font-mono text-sm border border-firmiq-accent/20 shadow-sm flex-shrink-0 mt-0.5"
+              title={`Rank ${index} in retrieved pool`}
+            >
               {index}
             </div>
             

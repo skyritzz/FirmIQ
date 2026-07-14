@@ -59,6 +59,9 @@ export default function QueryInput({ onSubmit, disabled }: Props) {
         </div>
       </form>
 
+      {/* Red Thread Stitched Divider */}
+      <div className="mt-8 mb-6 border-b border-dashed border-firmiq-accent/40 w-1/2 mx-auto"></div>
+
       {/* Filters */}
       <div className="mt-8 flex justify-center gap-2">
         {filters.map((f) => {

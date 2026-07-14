@@ -22,6 +22,28 @@ from agents.citation_agent import extract_citations, compute_grounding_score
 
 logger = logging.getLogger(__name__)
 
+def get_calibration_params() -> dict:
+    """Load scoring calibration parameters from calibration.json."""
+    import os
+    calib_path = os.path.join(os.path.dirname(__file__), "..", "core", "calibration.json")
+    default_params = {
+        "bias": 0.0,
+        "temperature": 1.0,
+        "sufficiency_threshold": 1.5
+    }
+    
+    if os.path.exists(calib_path):
+        try:
+            with open(calib_path, "r") as f:
+                params = json.load(f)
+                # Merge with defaults in case some keys are missing
+                return {**default_params, **params}
+        except Exception as e:
+            logger.warning(f"Failed to load calibration.json, using defaults: {e}")
+            return default_params
+    return default_params
+
+
 
 @dataclass
 class QueryState:
@@ -31,6 +53,7 @@ class QueryState:
     filters: dict = field(default_factory=dict)
     query_type: str = "factual"
     expanded_queries: list[str] = field(default_factory=list)
+    hypothetical_excerpt: str = ""
     retrieved_chunks: list[dict] = field(default_factory=list)
     is_sufficient: bool = True
     answer: str = ""
@@ -41,7 +64,7 @@ class QueryState:
     graph_relationships: list[str] = field(default_factory=list)
 
 
-async def call_ollama(prompt: str, system: str = "", stream: bool = False, num_predict: int = 2048) -> Any:
+async def call_ollama(prompt: str, system: str = "", stream: bool = False, num_predict: int = 2048, temperature: float = 0.3, num_ctx: int = 8192) -> Any:
     """Call Ollama API for LLM inference.
 
     Args:
@@ -49,6 +72,8 @@ async def call_ollama(prompt: str, system: str = "", stream: bool = False, num_p
         system: Optional system prompt
         stream: Whether to stream the response
         num_predict: Maximum number of tokens to generate
+        temperature: Temperature for sampling (0.0 for deterministic)
+        num_ctx: Context window size
 
     Returns:
         Full response text or async generator of tokens
@@ -61,9 +86,10 @@ async def call_ollama(prompt: str, system: str = "", stream: bool = False, num_p
         "stream": stream,
         "keep_alive": "5m",
         "options": {
-            "temperature": 0.3,
+            "temperature": temperature,
             "top_p": 0.9,
             "num_predict": num_predict,
+            "num_ctx": num_ctx,
         },
     }
 
@@ -71,7 +97,7 @@ async def call_ollama(prompt: str, system: str = "", stream: bool = False, num_p
         return _stream_ollama(url, payload)
     else:
         logger.info(f"Ollama request started: {num_predict} tokens")
-        async with httpx.AsyncClient(timeout=120.0) as client:
+        async with httpx.AsyncClient(timeout=600.0) as client:
             response = await client.post(url, json=payload)
             response.raise_for_status()
             logger.info("Ollama request finished")
@@ -80,7 +106,7 @@ async def call_ollama(prompt: str, system: str = "", stream: bool = False, num_p
 
 async def _stream_ollama(url: str, payload: dict) -> AsyncGenerator[str, None]:
     """Stream tokens from Ollama."""
-    async with httpx.AsyncClient(timeout=120.0) as client:
+    async with httpx.AsyncClient(timeout=600.0) as client:
         async with client.stream("POST", url, json=payload) as response:
             response.raise_for_status()
             async for line in response.aiter_lines():
@@ -109,20 +135,33 @@ async def analyze_query(state: QueryState) -> QueryState:
             json_str = result[start:end]
             try:
                 parsed = json.loads(json_str)
-            except json.JSONDecodeError:
+            except json.JSONDecodeError as e:
                 # Try cleaning up markdown block artifacts if any
                 import re
                 json_str = re.sub(r'```json\n?', '', json_str)
                 json_str = re.sub(r'```\n?', '', json_str)
-                parsed = json.loads(json_str)
+                try:
+                    parsed = json.loads(json_str)
+                except Exception as ex:
+                    logger.error(f"JSON Parse Error: {ex}. Raw string: {json_str}")
+                    parsed = {}
             
             state.query_type = parsed.get("query_type", "factual")
             state.expanded_queries = parsed.get("expanded_queries", [])[:2]
+            state.expanded_queries = parsed.get("expanded_queries", [])
             
             filters = parsed.get("filters", {})
             if isinstance(filters, dict) and filters.get("doc_type") != "null":
                 # Remove nulls
                 filters = {k: v for k, v in filters.items() if v and v != "null"}
+                
+                # Fix doc_type if it is a list
+                if "doc_type" in filters and isinstance(filters["doc_type"], list):
+                    if len(filters["doc_type"]) > 0:
+                        filters["doc_type"] = filters["doc_type"][0]
+                    else:
+                        del filters["doc_type"]
+                        
                 state.filters.update(filters)
                 
             logger.info(f"Analyzed query: type={state.query_type}, expanded={len(state.expanded_queries)}, filters={filters}")
@@ -151,12 +190,20 @@ async def retrieve(state: QueryState) -> QueryState:
                 if r not in state.graph_relationships:
                     state.graph_relationships.append(r)
 
-        # Search with original query
-        results = await hybrid_search(state.query, top_k=10, filters=state.filters)
+        # Search with original query for vector search
+        results = await hybrid_search(
+            query=state.query,
+            top_k=20, 
+            filters=state.filters
+        )
 
         # Also search with expanded queries and merge
         for expanded_query in state.expanded_queries:
-            expanded_results = await hybrid_search(expanded_query, top_k=5, filters=state.filters)
+            expanded_results = await hybrid_search(
+                query=expanded_query,
+                top_k=20, 
+                filters=state.filters
+            )
             # Add unique results
             seen_texts = {r["text"] for r in results}
             for r in expanded_results:
@@ -164,9 +211,16 @@ async def retrieve(state: QueryState) -> QueryState:
                     results.append(r)
                     seen_texts.add(r["text"])
 
-        # Rerank combined results to top-5
-        state.retrieved_chunks = rerank_results(state.query, results, top_k=5)
-        logger.info(f"Retrieved and reranked {len(state.retrieved_chunks)} chunks")
+        # Rerank combined results or bypass for summary
+        if state.query_type == "summary":
+            # Cross-encoders are trained for QA and will heavily penalize chunks that don't "answer" a summary request.
+            # Bypass the reranker entirely and rely on BM25 (which matches the document name) + Vector fusion.
+            results.sort(key=lambda x: x.get("rrf_score", 0), reverse=True)
+            state.retrieved_chunks = results[:15]
+            logger.info(f"Bypassed reranker for summary query. Returning top 15 RRF chunks.")
+        else:
+            state.retrieved_chunks = rerank_results(state.query, results, top_k=5)
+            logger.info(f"Retrieved and reranked {len(state.retrieved_chunks)} chunks")
 
     except Exception as e:
         logger.error(f"Retrieval failed: {e}")
@@ -177,18 +231,22 @@ async def retrieve(state: QueryState) -> QueryState:
 
 
 async def assess_sufficiency(state: QueryState) -> QueryState:
-    """Check if retrieved context is sufficient (>2 chunks with score >0.7)."""
+    """Check if retrieved context is sufficient based on raw cross-encoder logit."""
     if not state.retrieved_chunks:
         state.is_sufficient = False
         return state
 
-    # Simple heuristic: at least 2 chunks with rerank/rrf score > 0.7
+    calib = get_calibration_params()
+    threshold = calib["sufficiency_threshold"]
+
+    # Sufficiency gate must run on the raw cross-encoder logit
     high_score_chunks = [
         c for c in state.retrieved_chunks
-        if c.get("rerank_score", c.get("rrf_score", c.get("score", 0))) > 0.3
+        if c.get("rerank_score", c.get("rrf_score", c.get("score", 0))) >= threshold
     ]
+    # At least 2 chunks meeting the absolute threshold
     state.is_sufficient = len(high_score_chunks) >= 2
-    logger.info(f"Sufficiency check: {state.is_sufficient} ({len(high_score_chunks)} high-score chunks)")
+    logger.info(f"Sufficiency check: {state.is_sufficient} ({len(high_score_chunks)} chunks >= {threshold} raw logit)")
 
     return state
 
@@ -304,14 +362,10 @@ async def run_query_pipeline(
     # Yield citations
     import math
     sources = []
-    # Dynamic Logit Scaling:
-    # Find the maximum raw score to anchor the top document to a high match percentage (~90%)
-    raw_scores = []
-    for chunk in state.retrieved_chunks:
-        raw_scores.append(chunk.get("rerank_score", chunk.get("rrf_score", chunk.get("score", 0))))
-    max_raw_score = max(raw_scores) if raw_scores else 0
-    # Anchor peak to 2.2 logit (~90% match)
-    logit_shift = 2.2 - max_raw_score
+    
+    calib = get_calibration_params()
+    bias = calib["bias"]
+    temperature = calib["temperature"]
 
     seen_docs_ui = set()
     for chunk in state.retrieved_chunks:
@@ -321,8 +375,8 @@ async def run_query_pipeline(
             
             raw_score = chunk.get("rerank_score", chunk.get("rrf_score", chunk.get("score", 0)))
             try:
-                soft_logit = raw_score + logit_shift
-                normalized_score = 1 / (1 + math.exp(-soft_logit))
+                # Fixed Platt scaling instead of per-query dynamic shift
+                normalized_score = 1 / (1 + math.exp(-(raw_score - bias) / temperature))
             except Exception:
                 normalized_score = 0.5
                 

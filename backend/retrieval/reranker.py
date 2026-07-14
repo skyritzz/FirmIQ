@@ -64,9 +64,25 @@ def rerank_results(
         scores = list(reranker.rerank(query, [r.get("text", "") for r in results]))
         # Note: fastembed rerank yields numpy arrays of scores, one per document
 
+        # Determine if query is seeking a holding/conclusion
+        query_lower = query.lower()
+        is_holding_query = any(w in query_lower for w in ["hold", "held", "ruling", "decided", "outcome", "relief", "remedy"])
+
+        operative_phrases = [
+            "we direct", "it is held", "the appeal is allowed", "the appeal is dismissed", 
+            "in the result", "for the reasons stated above", "we hold that", 
+            "the writ petition is", "the conviction is set aside", "the sentence is"
+        ]
+
         # Attach reranker scores
         for result, score in zip(results, scores):
-            result["rerank_score"] = float(score)
+            base_score = float(score)
+            if is_holding_query:
+                text_lower = result.get("text", "").lower()
+                if any(phrase in text_lower for phrase in operative_phrases):
+                    base_score += 2.0
+                    logger.info(f"Applied +2.0 holding boost to chunk {result.get('chunk_id') or result.get('id', 'unknown')}")
+            result["rerank_score"] = base_score
 
         # Sort by reranker score
         reranked = sorted(results, key=lambda x: x.get("rerank_score", 0), reverse=True)

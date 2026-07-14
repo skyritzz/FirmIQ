@@ -38,11 +38,11 @@
 
 @layer components {
   .glass-card {
-    @apply bg-firmiq-card border border-firmiq-border rounded-xl shadow-sm;
+    @apply bg-[#FFFFFF] border border-[#EBE8E0] rounded-sm shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)];
   }
 
   .glass-card-hover {
-    @apply glass-card hover:bg-firmiq-card-hover hover:shadow-md hover:border-firmiq-border/80 transition-all duration-300;
+    @apply glass-card hover:shadow-[0_8px_30px_-4px_rgba(127,29,29,0.08)] hover:border-firmiq-accent/20 transition-all duration-300;
   }
 
   .btn-primary {
@@ -54,11 +54,11 @@
   }
 
   .input-dark {
-    @apply bg-firmiq-surface border border-firmiq-border rounded-xl px-4 py-3 text-firmiq-text-primary placeholder-firmiq-muted focus:outline-none focus:border-firmiq-accent focus:ring-1 focus:ring-firmiq-accent transition-all duration-200 shadow-sm;
+    @apply bg-transparent border-0 border-b-2 border-[#EBE8E0] rounded-none px-2 py-3 text-firmiq-text-primary placeholder-firmiq-muted focus:outline-none focus:border-firmiq-accent focus:ring-0 transition-all duration-300 shadow-none hover:border-firmiq-accent/50;
   }
 
   .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wide border;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-sm text-[11px] font-bold tracking-widest uppercase border;
   }
 
   .badge-success {

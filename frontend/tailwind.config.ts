@@ -5,10 +5,10 @@ export default {
     extend: {
       colors: {
         firmiq: {
-          bg: '#FDFBF7',          // Off-white/Ivory background
-          surface: '#FFFFFF',     // Clean white for cards/surfaces
-          sidebar: '#F9F8F6',     // Slightly distinct from main bg for structure
-          accent: '#7F1D1D',      // Deep Crimson/Burgundy
+          bg: '#F5F2EA',          // Warmer Ivory background
+          surface: '#FCFBF9',     // Paper-like white for cards/surfaces
+          sidebar: '#F1EDE1',     // Slightly darker ivory for structure
+          accent: '#8A3324',      // Red-thread maroon
           'accent-hover': '#991B1B', // Lighter Burgundy
           success: '#059669',     // Emerald 600
           warning: '#D97706',     // Amber 600

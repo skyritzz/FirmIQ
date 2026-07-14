@@ -20,10 +20,11 @@ class Document(Base):
     chunk_count = Column(Integer, default=0)
     status = Column(
         String(20), default="pending", index=True
-    )  # pending | processing | ready | failed
+    )  # pending | processing | ready | partial | failed
     doc_type = Column(
         String(50), default="other"
     )  # contract | judgment | brief | compliance | other
+    embedding_model_version = Column(String(100), nullable=True)
     error_message = Column(Text, nullable=True)
     upload_time = Column(
         DateTime, default=lambda: datetime.now(timezone.utc), nullable=False

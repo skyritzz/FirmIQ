@@ -99,16 +99,16 @@ export default function AnalyticsPage() {
         </button>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {kpiCards.map((card) => (
-          <div key={card.label} className="glass-card p-6 flex items-center gap-5">
-            <div className={`w-12 h-12 ${card.bgColor} rounded-xl flex items-center justify-center shrink-0 shadow-sm border border-white/50`}>
-              <card.icon className={`w-6 h-6 ${card.color}`} />
+      {/* KPI Cards (Editorial Dashboard) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border border-firmiq-border bg-white shadow-sm mb-8">
+        {kpiCards.map((card, index) => (
+          <div key={card.label} className={`p-8 flex flex-col justify-between ${index !== kpiCards.length - 1 ? 'border-b sm:border-b-0 sm:border-r border-firmiq-border' : ''} hover:bg-firmiq-bg transition-colors duration-300`}>
+            <div className="flex items-center gap-3 mb-4">
+              <card.icon className={`w-5 h-5 ${card.color}`} />
+              <p className="text-[11px] font-bold text-firmiq-muted uppercase tracking-widest">{card.label}</p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-firmiq-muted uppercase tracking-wider mb-1">{card.label}</p>
-              <p className="text-2xl font-bold text-firmiq-text-primary">{card.value}</p>
+              <p className="text-3xl font-serif font-bold text-firmiq-text-primary">{card.value}</p>
             </div>
           </div>
         ))}

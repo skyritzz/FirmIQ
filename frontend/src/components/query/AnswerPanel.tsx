@@ -96,12 +96,14 @@ export default function AnswerPanel({
             </div>
           )}
 
-          {/* Low confidence warning */}
+          {/* Low confidence warning with Red-Thread Signature */}
           {result && result.groundingScore < 0.4 && (
-            <div className="mb-4 flex items-center gap-2 px-4 py-3 rounded bg-firmiq-danger/10 border border-firmiq-danger/20">
-              <AlertTriangle className="w-4 h-4 text-firmiq-danger flex-shrink-0" />
-              <p className="text-sm text-firmiq-danger">
-                ⚠️ Low confidence — this answer may not be fully supported by your documents. Verify before use.
+            <div className="mb-6 flex items-center gap-3 px-4 py-3 rounded-lg bg-[#F5F2EA]/50 border border-[#EBE8E0]">
+              {/* Red Thread Marker */}
+              <div className="w-1 h-8 rounded-full bg-firmiq-accent/80 shadow-[0_0_8px_rgba(138,51,36,0.3)]"></div>
+              <AlertTriangle className="w-4 h-4 text-firmiq-accent flex-shrink-0" />
+              <p className="text-[13px] text-firmiq-accent font-medium tracking-wide">
+                Insufficient Evidence — the system could not find enough supporting facts in your documents to confidently answer this query.
               </p>
             </div>
           )}

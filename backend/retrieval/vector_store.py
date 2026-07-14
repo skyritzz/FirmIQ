@@ -104,6 +104,13 @@ def search_vectors(
                     match=qmodels.MatchValue(value=filters["doc_type"]),
                 )
             )
+        if "document_id" in filters and filters["document_id"]:
+            conditions.append(
+                qmodels.FieldCondition(
+                    key="document_id",
+                    match=qmodels.MatchValue(value=filters["document_id"]),
+                )
+            )
         if conditions:
             query_filter = qmodels.Filter(must=conditions)
 

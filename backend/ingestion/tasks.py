@@ -26,7 +26,12 @@ sync_engine = create_engine(
 SyncSession = sessionmaker(bind=sync_engine)
 
 
-@celery_app.task(bind=True, name="ingestion.tasks.ingest_document")
+@celery_app.task(
+    bind=True, 
+    name="ingestion.tasks.ingest_document",
+    acks_late=True,
+    reject_on_worker_lost=True
+)
 def ingest_document(self, document_id: int, file_path: str, filename: str):
     """Full ingestion pipeline: parse → chunk → embed → store.
 
@@ -55,15 +60,14 @@ def ingest_document(self, document_id: int, file_path: str, filename: str):
 
         # Step 2: Chunk document
         logger.info(f"  Step 2/4: Chunking...")
-        chunks = chunk_document(parsed, max_tokens=150, overlap_tokens=settings.CHUNK_OVERLAP)
+        chunks = chunk_document(parsed, max_tokens=settings.CHUNK_SIZE, overlap_tokens=settings.CHUNK_OVERLAP)
         logger.info(f"  ✓ Created {len(chunks)} chunks")
 
-        # Step 2.5: Extract Knowledge Graph (first 5 pages max)
-        logger.info(f"  Step 2.5/4: Extracting Knowledge Graph...")
-        from ingestion.graph_extractor import extract_and_store_graph
-        graph_text = "\\n\\n".join([p.text for p in parsed.pages[:5] if p.text.strip()])
+        # Step 2.5: Extract Knowledge Graph (Async)
+        logger.info(f"  Step 2.5/4: Queuing Knowledge Graph Extraction...")
+        graph_text = "\n\n".join([p.text for p in parsed.pages[:5] if p.text.strip()])
         if graph_text:
-            extract_and_store_graph(document_id, graph_text, session)
+            extract_graph_async.delay(document_id, graph_text)
 
         if not chunks:
             doc.status = "failed"
@@ -72,10 +76,24 @@ def ingest_document(self, document_id: int, file_path: str, filename: str):
             return
 
         # Step 3: Embed chunks
-        logger.info(f"  Step 3/4: Embedding {len(chunks)} chunks...")
+        logger.info(f"  Step 3/4: Embedding {len(chunks)} chunks in batches...")
         chunk_texts = [c.text for c in chunks]
-        embeddings = embed_texts(chunk_texts)
-        logger.info(f"  ✓ Generated {len(embeddings)} embeddings")
+        
+        embeddings = []
+        batch_size = 32
+        try:
+            for i in range(0, len(chunk_texts), batch_size):
+                batch = chunk_texts[i:i + batch_size]
+                batch_embeddings = embed_texts(batch)
+                embeddings.extend(batch_embeddings)
+                logger.info(f"    Embedded batch {i//batch_size + 1}/{(len(chunk_texts) + batch_size - 1)//batch_size}")
+            logger.info(f"  ✓ Generated {len(embeddings)} embeddings")
+        except Exception as embed_e:
+            logger.error(f"  Failed to embed chunks: {embed_e}")
+            doc.status = "failed"
+            doc.error_message = f"Embedding failed: {str(embed_e)[:200]}"
+            session.commit()
+            return
 
         # Step 4: Store in Qdrant
         logger.info(f"  Step 4/4: Storing in vector database...")
@@ -104,26 +122,60 @@ def ingest_document(self, document_id: int, file_path: str, filename: str):
         add_document_to_bm25(document_id, chunk_texts, payloads)
 
         # Update document record
-        doc.status = "ready"
+        doc.status = "ready" if not doc.error_message else "partial"
         doc.page_count = parsed.page_count
         doc.chunk_count = len(chunks)
         doc.doc_type = parsed.doc_type
         doc.title = parsed.title
         doc.extracted_text_preview = parsed.full_text[:500]
+        doc.embedding_model_version = settings.EMBEDDING_MODEL
         doc.processed_time = datetime.now(timezone.utc)
         session.commit()
 
-        logger.info(f"✅ Ingestion complete for: {filename} ({len(chunks)} chunks)")
+        status_msg = "✅ Ingestion complete" if doc.status == "ready" else "⚠️ Ingestion partially completed"
+        logger.info(f"{status_msg} for: {filename} ({len(chunks)} chunks)")
 
     except Exception as e:
         logger.exception(f"❌ Ingestion failed for {filename}: {e}")
         try:
             doc = session.query(Document).filter(Document.id == document_id).first()
             if doc:
-                doc.status = "failed"
-                doc.error_message = str(e)[:500]
+                # If some chunks were generated, mark as partial, otherwise failed
+                if doc.chunk_count > 0:
+                    doc.status = "partial"
+                    doc.error_message = (doc.error_message or "") + f" | Error: {str(e)[:500]}"
+                else:
+                    doc.status = "failed"
+                    doc.error_message = str(e)[:500]
                 session.commit()
         except Exception:
             pass
+    finally:
+        session.close()
+
+
+from celery.exceptions import SoftTimeLimitExceeded
+
+@celery_app.task(
+    bind=True, 
+    name="ingestion.tasks.extract_graph_async",
+    soft_time_limit=300, 
+    time_limit=330,
+    acks_late=True,
+    reject_on_worker_lost=True
+)
+def extract_graph_async(self, document_id: int, graph_text: str):
+    """Background task to extract knowledge graph without blocking ingestion."""
+    from ingestion.graph_extractor import extract_and_store_graph
+    
+    session = SyncSession()
+    try:
+        logger.info(f"🕸️ Starting background graph extraction for document {document_id}")
+        extract_and_store_graph(document_id, graph_text, session)
+        logger.info(f"🕸️ ✅ Finished background graph extraction for document {document_id}")
+    except SoftTimeLimitExceeded:
+        logger.error(f"🕸️ ❌ Background graph extraction timed out (300s limit) for document {document_id}")
+    except Exception as e:
+        logger.error(f"🕸️ ❌ Background graph extraction failed: {e}")
     finally:
         session.close()

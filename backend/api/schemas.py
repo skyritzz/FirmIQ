@@ -4,6 +4,7 @@ from datetime import datetime
 from typing import Optional
 
 from pydantic import BaseModel, Field
+from typing import Dict, List
 
 
 # --- Auth Schemas ---
@@ -85,6 +86,38 @@ class QueryResponse(BaseModel):
     chunks_used: int
     latency_ms: int
     query_type: str
+
+
+class TabularExtractionRequest(BaseModel):
+    document_ids: List[int] = Field(..., description="List of document IDs to extract from")
+    fields: List[str] = Field(..., description="List of extraction prompts")
+
+class ExtractionCell(BaseModel):
+    field_name: str
+    extracted_value: str
+    confidence: str = Field(..., description="'Found' or 'Insufficient Evidence'")
+    reason: Optional[str] = Field(None, description="Detailed reason for the confidence label (e.g. 'gate_rejected', 'extraction_empty', 'judgment_rejected')")
+    source_chunk: Optional[str] = None
+    source_page: Optional[int] = None
+    document_id: int
+    extraction_log_id: Optional[int] = None
+    human_label: Optional[str] = None
+    corrected_value: Optional[str] = None
+    reviewed_by: Optional[str] = None
+
+class ExtractionLogReviewRequest(BaseModel):
+    human_label: str = Field(..., description="'correct' or 'incorrect'")
+    corrected_value: Optional[str] = None
+    reviewed_by: Optional[str] = None
+
+class DocumentExtractionRow(BaseModel):
+    document_id: int
+    document_title: str
+    cells: Dict[str, ExtractionCell]
+
+class TabularExtractionResponse(BaseModel):
+    status: str
+    rows: List[DocumentExtractionRow]
 
 
 # --- Analytics Schemas ---

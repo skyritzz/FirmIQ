@@ -20,4 +20,8 @@ celery_app.conf.update(
     task_acks_late=True,
     worker_prefetch_multiplier=1,
     result_expires=3600,
+    task_routes={
+        "ingestion.tasks.ingest_document": {"queue": "celery"},
+        "ingestion.tasks.extract_graph_async": {"queue": "heavy"},
+    },
 )

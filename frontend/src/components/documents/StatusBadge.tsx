@@ -15,6 +15,10 @@ const statusConfig: Record<string, { label: string; classes: string }> = {
     label: 'Ready',
     classes: 'bg-firmiq-success/15 text-firmiq-success border-firmiq-success/20',
   },
+  partial: {
+    label: 'Partial',
+    classes: 'bg-amber-500/15 text-amber-600 border-amber-500/20',
+  },
   failed: {
     label: 'Failed',
     classes: 'bg-firmiq-danger/15 text-firmiq-danger border-firmiq-danger/20',
@@ -34,6 +38,8 @@ export default function StatusBadge({ status }: StatusBadgeProps) {
             ? 'bg-firmiq-success'
             : status === 'processing'
             ? 'bg-firmiq-warning'
+            : status === 'partial'
+            ? 'bg-amber-500'
             : status === 'failed'
             ? 'bg-firmiq-danger'
             : 'bg-gray-500'

@@ -1,0 +1,146 @@
+[
+  {
+    "Document": "37",
+    "Query": "What did the court hold on the primary issue in Jeet Hang Subba vs State Of Sikkim?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "37",
+    "Query": "What relief or remedy did the court grant in Jeet Hang Subba vs State Of Sikkim?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "37",
+    "Query": "What is the case citation and date of judgment for Jeet Hang Subba vs State Of Sikkim?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "37",
+    "Query": "What is the recommended dosage for paracetamol?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "38",
+    "Query": "What did the court hold on the primary issue in Dr Thongram Kamala Devi vs The Dhanamanjuri University?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "38",
+    "Query": "What relief or remedy did the court grant in Dr Thongram Kamala Devi vs The Dhanamanjuri University?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "38",
+    "Query": "What is the case citation and date of judgment for Dr Thongram Kamala Devi vs The Dhanamanjuri University?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "38",
+    "Query": "What is the recommended dosage for paracetamol?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "41",
+    "Query": "What did the court hold on the primary issue in Mayura Maru vs State Of Maharashtra?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "41",
+    "Query": "What relief or remedy did the court grant in Mayura Maru vs State Of Maharashtra?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "41",
+    "Query": "What is the case citation and date of judgment for Mayura Maru vs State Of Maharashtra?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "41",
+    "Query": "What is the recommended dosage for paracetamol?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "42",
+    "Query": "What did the court hold on the primary issue in Ved Parkash Kharbanda vs Vimal Bindal?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "42",
+    "Query": "What relief or remedy did the court grant in Ved Parkash Kharbanda vs Vimal Bindal?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "42",
+    "Query": "What is the case citation and date of judgment for Ved Parkash Kharbanda vs Vimal Bindal?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "43",
+    "Query": "What did the court hold on the primary issue in Bachan Singh vs State Of Punjab?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "43",
+    "Query": "What relief or remedy did the court grant in Bachan Singh vs State Of Punjab?",
+    "Answer": "ERROR: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=300)",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  },
+  {
+    "Document": "43",
+    "Query": "What is the case citation and date of judgment for Bachan Singh vs State Of Punjab?",
+    "Answer": "ERROR: Response ended prematurely",
+    "Cited Source": "N/A",
+    "Confidence Score": "N/A",
+    "Latency": "N/A"
+  }
+]

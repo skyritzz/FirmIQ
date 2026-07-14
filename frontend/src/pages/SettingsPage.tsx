@@ -50,12 +50,10 @@ export default function SettingsPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6 animate-fade-in">
       {settingSections.map((section) => (
-        <div key={section.title} className="glass-card p-6">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-8 h-8 bg-firmiq-accent/10 rounded flex items-center justify-center">
-              <section.icon className="w-4 h-4 text-firmiq-accent" />
-            </div>
-            <h3 className="text-sm font-semibold text-firmiq-text-primary">
+        <div key={section.title} className="glass-card p-8">
+          <div className="flex items-center gap-3 mb-6 border-b border-[#EBE8E0] pb-3">
+            <section.icon className="w-5 h-5 text-firmiq-accent" />
+            <h3 className="text-lg font-serif font-bold text-firmiq-text-primary">
               {section.title}
             </h3>
           </div>
@@ -63,7 +61,7 @@ export default function SettingsPage() {
           <div className="space-y-4">
             {section.fields.map((field) => (
               <div key={field.key}>
-                <label className="block text-xs text-firmiq-muted mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-widest text-firmiq-text-secondary mb-1">
                   {field.label}
                 </label>
                 <input

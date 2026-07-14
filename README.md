@@ -61,7 +61,7 @@ pip install httpx fpdf2
 python scripts/seed_documents.py
 
 # 6. Open the application
-open http://localhost:3000
+open http://localhost:3001
 ```
 
 ## Architecture
@@ -70,7 +70,7 @@ open http://localhost:3000
 ┌─────────────┐     ┌──────────────┐     ┌──────────────┐
 │   Frontend   │────▶│   FastAPI    │────▶│   Qdrant     │
 │  React/Vite  │     │   Backend    │     │  Vector DB   │
-│  Port 3000   │     │  Port 8000   │     │  Port 6333   │
+│  Port 3001   │     │  Port 8000   │     │  Port 6333   │
 └─────────────┘     └──────┬───────┘     └──────────────┘
                            │
                     ┌──────┴───────┐
@@ -89,7 +89,7 @@ open http://localhost:3000
 
 | Service | Port | Description |
 |---|---|---|
-| frontend | 3000 | React application (nginx) |
+| frontend | 3001 | React application (nginx) |
 | api | 8000 | FastAPI backend (Runs FastEmbed natively) |
 | worker | — | Celery worker for async ingestion |
 | redis | 6379 | Message broker for Celery |
@@ -98,7 +98,7 @@ open http://localhost:3000
 
 ## Demo Flow
 
-1. Open `http://localhost:3000`
+1. Open `http://localhost:3001`
 2. See the FirmIQ query interface with 5 seeded documents
 3. Type: *"What are the termination clauses in the Sharma Associates service agreement?"*
 4. Watch: status stages animate, answer streams with `[Doc1, p.4]` citations

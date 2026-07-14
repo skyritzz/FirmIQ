@@ -323,7 +323,7 @@ services:
 
   frontend:
     build: ./frontend
-    ports: ["3000:80"]
+    ports: ["3001:80"]
     depends_on: [api]
 ```
 
@@ -331,7 +331,7 @@ services:
 
 ## DEMO FLOW (the IDE should make this work end-to-end)
 
-1. User opens `http://localhost:3000`
+1. User opens `http://localhost:3001`
 2. Sees the FirmIQ query interface with the 5 seeded documents already ingested and ready
 3. Types: *"What are the termination clauses in the Sharma Associates service agreement?"*
 4. Sees: status stages animate, answer streams in with `[Doc1, p.4]` style citations
@@ -364,8 +364,10 @@ Include a `README.md` with:
 3. cp .env.example .env
 4. docker-compose up -d
 5. Wait ~3 minutes for Ollama to pull llama3.1:8b (first run only)
-6. python scripts/seed_documents.py
-7. Open http://localhost:3000
+6. Wait for all containers to be `Healthy`/`Up`
+7. python scripts/seed_documents.py
+8. Open http://localhost:3001
+9. Type query and verify it works
 ```
 
 ---
